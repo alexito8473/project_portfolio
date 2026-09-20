@@ -491,6 +491,30 @@ abstract class AppLocalizations {
   /// **'I\'ve created a 3-stripe game, Tic Tac Toe, using React and JavaScript in Visual Studio. This project is one of my first at React and has taught me about interactive interfaces and state management. The game allows two players to compete and spot winners, which has improved my programming skills and my understanding of web applications.'**
   String get descriptionTicTacToe;
 
+  /// No description provided for @descriptionAnime.
+  ///
+  /// In en, this message translates to:
+  /// **'Flutter application that performs real-time web scraping to retrieve information from AnimeFLV. It allows users to browse and watch series, save favorite anime locally, and manage content in a simple way.'**
+  String get descriptionAnime;
+
+  /// No description provided for @descriptionAndroidTVRemote.
+  ///
+  /// In en, this message translates to:
+  /// **'Flutter application that allows users to discover, pair, and control Android TV devices from a mobile device over the local network. It implements the Android TV Remote Protocol v2, allowing the phone to be used as a remote control, send commands, input text, and launch applications. It also includes device persistence and automatic reconnection.'**
+  String get descriptionAndroidTVRemote;
+
+  /// No description provided for @descriptionAnimatedTextEffect.
+  ///
+  /// In en, this message translates to:
+  /// **'Flutter package for creating animated text with more than 60 composable effects, including fade, wave, typewriter, glitch, fire, and many more. It also provides playback control, persistent animations, and widgets for counters and text sequences.'**
+  String get descriptionAnimatedTextEffect;
+
+  /// No description provided for @descriptionBeautifulTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Flutter widget for creating fully customizable and responsive timelines. It includes 20 visual themes, 16 content types, 14 animated connector styles, and multiple visual effects. It adapts to mobile, tablet, and desktop layouts and supports both vertical and horizontal timelines with zero external dependencies.'**
+  String get descriptionBeautifulTimeline;
+
   /// No description provided for @eclipseExperience.
   ///
   /// In en, this message translates to:

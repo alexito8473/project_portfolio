@@ -207,6 +207,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get descriptionTicTacToe => 'I\'ve created a 3-stripe game, Tic Tac Toe, using React and JavaScript in Visual Studio. This project is one of my first at React and has taught me about interactive interfaces and state management. The game allows two players to compete and spot winners, which has improved my programming skills and my understanding of web applications.';
 
   @override
+  String get descriptionAnime => 'Flutter application that performs real-time web scraping to retrieve information from AnimeFLV. It allows users to browse and watch series, save favorite anime locally, and manage content in a simple way.';
+
+  @override
+  String get descriptionAndroidTVRemote => 'Flutter application that allows users to discover, pair, and control Android TV devices from a mobile device over the local network. It implements the Android TV Remote Protocol v2, allowing the phone to be used as a remote control, send commands, input text, and launch applications. It also includes device persistence and automatic reconnection.';
+
+  @override
+  String get descriptionAnimatedTextEffect => 'Flutter package for creating animated text with more than 60 composable effects, including fade, wave, typewriter, glitch, fire, and many more. It also provides playback control, persistent animations, and widgets for counters and text sequences.';
+
+  @override
+  String get descriptionBeautifulTimeline => 'Flutter widget for creating fully customizable and responsive timelines. It includes 20 visual themes, 16 content types, 14 animated connector styles, and multiple visual effects. It adapts to mobile, tablet, and desktop layouts and supports both vertical and horizontal timelines with zero external dependencies.';
+
+  @override
   String get eclipseExperience => 'Eclipse is the integrated development environment (IDE) that started my programming journey. I feel very comfortable working in this environment, taking advantage of its advanced tools and features to develop Java projects efficiently and productively. It was the first IDE I used, and it continues to be a fundamental platform in my workflow.';
 
   @override

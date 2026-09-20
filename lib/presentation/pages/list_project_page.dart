@@ -9,14 +9,14 @@ import '../../domain/cubits/appTheme/app_theme_cubit.dart';
 import '../widgets/header/header_widegt.dart';
 import '../widgets/project/project_widget.dart';
 
-class ProjectPage extends StatefulWidget {
-  const ProjectPage({super.key});
+class ListProjectPage extends StatefulWidget {
+  const ListProjectPage({super.key});
 
   @override
-  State<ProjectPage> createState() => _ProjectPageState();
+  State<ListProjectPage> createState() => _ListProjectPageState();
 }
 
-class _ProjectPageState extends State<ProjectPage>
+class _ListProjectPageState extends State<ListProjectPage>
     with SingleTickerProviderStateMixin {
 
 

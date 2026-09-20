@@ -58,7 +58,10 @@ flutter:
     - assets/images/projects/paintVanilla/
     - assets/images/projects/ticTacToe/
     - assets/images/projects/pokeApi/
-
+    - assets/images/projects/anime/
+    - assets/images/projects/remoteTV/
+    - assets/images/projects/beautifulTimeline/
+    - assets/images/projects/animatedTextEffects/
 
 
 

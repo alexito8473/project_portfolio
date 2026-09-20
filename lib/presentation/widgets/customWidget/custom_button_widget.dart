@@ -118,6 +118,7 @@ class ButtonDownloadPdf extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations locale = AppLocalizations.of(context)!;
+    final Size size=MediaQuery.sizeOf(context);
     return ElevatedButton(
         onPressed: () => downloadFile(),
         style: ElevatedButton.styleFrom(
@@ -126,7 +127,7 @@ class ButtonDownloadPdf extends StatelessWidget {
             shadowColor: Colors.blueAccent,
             elevation: 5,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.0)),
-            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
+            padding: EdgeInsets.symmetric(horizontal: size.width*0.01, vertical:  size.height*0.01)),
         child: AutoSizeText(locale.downloadCV, maxLines: 1, style: Theme.of(context).textTheme.labelLarge));
   }
 }
@@ -195,6 +196,21 @@ class ButtonNavigation extends StatelessWidget {
   const ButtonNavigation({super.key, required this.uri, required this.urlSvg});
   @override
   Widget build(BuildContext context) {
+    return ButtonNavigationAction(
+      callbackAction: () async {
+        await launch.loadLibrary();
+        await launch.launchUrl(uri);
+      },
+      urlSvg: urlSvg,
+    );
+  }
+}
+class ButtonNavigationAction extends StatelessWidget {
+  final VoidCallback callbackAction;
+  final String urlSvg;
+  const ButtonNavigationAction({super.key, required this.callbackAction, required this.urlSvg});
+  @override
+  Widget build(BuildContext context) {
     return SizedBox(
         width: 80,
         height: 45,
@@ -204,10 +220,7 @@ class ButtonNavigation extends StatelessWidget {
                 shadowColor: Colors.blueGrey.shade700,
                 elevation: 5,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
-            onPressed: () async {
-              await launch.loadLibrary();
-              await launch.launchUrl(uri);
-            },
+            onPressed: callbackAction,
             child: SvgPicture.asset(color: Colors.white, urlSvg, width: 35)));
   }
 }

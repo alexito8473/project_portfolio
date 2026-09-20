@@ -207,6 +207,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get descriptionTicTacToe => 'He creado un juego de 3 en raya, Tic Tac Toe, usando React y JavaScript en Visual Studio. Este proyecto es uno de mis primeros en React y me ha enseñado sobre interfaces interactivas y gestión del estado. El juego permite a dos jugadores competir y detectar ganadores, lo que ha mejorado mis habilidades en programación y mi comprensión de aplicaciones web.';
 
   @override
+  String get descriptionAnime => 'Aplicación desarrollada con Flutter que realiza web scraping en tiempo real para obtener información de AnimeFLV. Permite explorar y visualizar series, guardar animes favoritos localmente y gestionar contenido de forma sencilla.';
+
+  @override
+  String get descriptionAndroidTVRemote => 'Aplicación desarrollada con Flutter que permite descubrir, emparejar y controlar dispositivos Android TV desde un móvil a través de la red local. Implementa el protocolo Android TV Remote Protocol v2, permitiendo utilizar el móvil como mando a distancia, enviar comandos, introducir texto y abrir aplicaciones. Incluye persistencia de dispositivos y reconexión automática.';
+
+  @override
+  String get descriptionAnimatedTextEffect => 'Paquete desarrollado con Flutter que permite crear textos animados mediante más de 60 efectos combinables, incluyendo fade, wave, typewriter, glitch, fire y muchos más. También incorpora control de reproducción, animaciones persistentes y widgets para contadores y secuencias de texto.';
+
+  @override
+  String get descriptionBeautifulTimeline => 'Widget desarrollado con Flutter para crear líneas de tiempo totalmente personalizables y responsive. Incluye 20 temas visuales, 16 tipos de contenido, 14 estilos de conectores animados y diferentes efectos visuales. Permite adaptar la línea de tiempo a móvil, tablet y escritorio, tanto en orientación vertical como horizontal, sin dependencias externas.';
+
+  @override
   String get eclipseExperience => 'Eclipse es el entorno de desarrollo integrado (IDE) con el que comencé mi trayectoria en programación. Me siento muy cómodo trabajando en este entorno, aprovechando sus herramientas y características avanzadas para desarrollar proyectos de Java de manera eficiente y productiva. Fue el primer IDE que utilicé, y continúa siendo una plataforma fundamental en mi flujo de trabajo.';
 
   @override

@@ -118,10 +118,18 @@ class _BannerProState extends State<BannerPro> with SingleTickerProviderStateMix
           ),
           Row(
             children: [
+              ButtonNavigationAction(
+                callbackAction: () =>_navigateToProjectPage(context,widget.projectRelease),
+                urlSvg: "assets/svg/arrow_forward.svg",
+              ),
+
               if (widget.projectRelease.project.urlPage != null)
                 ButtonNavigation(uri: Uri.parse(widget.projectRelease.project.urlPage!), urlSvg: "assets/svg/web.svg"),
               if (widget.projectRelease.project.urlPage != null) const SizedBox(width: 5),
               ButtonNavigation(uri: Uri.parse(widget.projectRelease.project.repositoryUrl), urlSvg: "assets/svg/github.svg"),
+
+
+
             ],
           )
         ],
@@ -156,7 +164,7 @@ class _BannerProState extends State<BannerPro> with SingleTickerProviderStateMix
                   colors: widget.projectRelease.listBackgroundNoActive())),
           alignment: Alignment.bottomRight,
           height: 250,
-          child: ClipRRect(
+          child:  ClipRRect(
             borderRadius: const BorderRadius.only(topLeft: Radius.circular(40)),
             child: AnimatedBuilder(
               animation: _animation,
@@ -171,7 +179,7 @@ class _BannerProState extends State<BannerPro> with SingleTickerProviderStateMix
                     }
                     return child;
                   },
-                  filterQuality: FilterQuality.none,
+                  filterQuality: FilterQuality.high,
                   height: 200,
                   fit: BoxFit.cover,
                   alignment: Alignment.topLeft,
@@ -184,6 +192,7 @@ class _BannerProState extends State<BannerPro> with SingleTickerProviderStateMix
       },
     );
   }
+  void _navigateToProjectPage(BuildContext context, ProjectRelease project) => context.push('/project/${project.name}');
 
   @override
   void dispose() {
