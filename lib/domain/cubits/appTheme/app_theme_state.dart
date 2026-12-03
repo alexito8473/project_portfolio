@@ -11,37 +11,41 @@ enum AppTheme {
       : const Icon(Icons.dark_mode, size: 25.0);
 
   ThemeData getThemeData() {
+    final TextTheme textTheme = (this == AppTheme.DARK
+            ? Typography.whiteMountainView
+            : Typography.blackMountainView)
+        .apply(fontFamily: 'Raleway');
+
     switch (this) {
       case DARK:
-        {
-          return ThemeData.from(
-              useMaterial3: true,
-              textTheme:
-                  GoogleFonts.ralewayTextTheme(Typography.whiteMountainView),
-              colorScheme: const ColorScheme(
-                  brightness: Brightness.dark,
-                  primary: Colors.blueGrey,
-                  onPrimary: Colors.blueAccent,
-                  secondary: Colors.white,
-                  onSecondary: Colors.white,
-                  error: Colors.white,
-                  onError: Colors.white,
-                  surface: Colors.black,
-                  onSurface: Colors.white));
-        }
-      case AppTheme.LIGHT:
-        return ThemeData.from(
+        return ThemeData(
             useMaterial3: true,
-            textTheme:
-                GoogleFonts.ralewayTextTheme(Typography.blackMountainView),
+            fontFamily: 'Raleway',
+            textTheme: textTheme,
+            scaffoldBackgroundColor: Colors.black,
+            colorScheme: const ColorScheme(
+                brightness: Brightness.dark,
+                primary: Colors.blueGrey,
+                onPrimary: Colors.white,
+                secondary: Colors.white,
+                onSecondary: Colors.black,
+                error: Colors.redAccent,
+                onError: Colors.black,
+                surface: Colors.black,
+                onSurface: Colors.white));
+      case AppTheme.LIGHT:
+        return ThemeData(
+            useMaterial3: true,
+            fontFamily: 'Raleway',
+            textTheme: textTheme,
+            scaffoldBackgroundColor: Colors.white,
             colorScheme: const ColorScheme(
                 brightness: Brightness.light,
                 primary: Colors.blueAccent,
-                onPrimary: Colors.blue,
+                onPrimary: Colors.white,
                 secondary: Colors.blue,
-                primaryContainer: Colors.blueAccent,
-                onSecondary: Colors.blue,
-                error: Colors.white,
+                onSecondary: Colors.white,
+                error: Colors.red,
                 onError: Colors.white,
                 surface: Colors.white,
                 onSurface: Colors.black));

@@ -1,6 +1,7 @@
 enum Certificate {
   AWARD_ALGECIRAS(
-      urlImg: "assets/images/certificates/premioAlgeciras.webp", title: "2º edición del premio Algeciras TechTalent al mejor trabajo fin de grado."),
+      urlImg: "assets/images/certificates/premioAlgeciras.webp",
+      title: "2º edición del premio Algeciras TechTalent al mejor trabajo fin de grado."),
   JAVA(urlImg: "assets/images/certificates/certificate_java.webp", title: "Certificado de java"),
   ESTRUCTURE_BLOC(urlImg: "assets/images/certificates/certificate_bloc.webp", title: "Estructura tu proyecto de Flutter con BLoC"),
   REACT_AI(urlImg: "assets/images/certificates/certificate_react_ai.webp", title: "React AI Chatbot built with ChatGPT and Gemini AI"),

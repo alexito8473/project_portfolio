@@ -3,15 +3,14 @@ import '../../l10n/app_localizations.dart';
 import '../models/project.dart';
 
 enum ProjectRelease {
-  BEAUTIFUL_TIMELINE(
+  J_FORGE(
       project: Project(
-          name: "beautiful_timeline",
-          imgUrl: "assets/images/projects/beautifulTimeline/1.webp",
-          imgUrlComplete: "assets/images/projects/beautifulTimeline/1_full.webp",
-          imgIconLanguage: ["assets/svg/programLanguage/flutter.svg", "assets/svg/intellij.svg"],
-          urlPage: 'https://pub.dev/packages/beautiful_timeline',
+          name: "JForge",
+          imgUrl: "assets/images/projects/jForge/1.webp",
+          imgUrlComplete: "assets/images/projects/jForge/1_full.webp",
           imgCompleteIsVertical: false,
-          repositoryUrl: 'https://github.com/alexito8473/beautiful_timeline')),
+          imgIconLanguage: ["assets/svg/programLanguage/java.svg", "assets/svg/intellij.svg"],
+          repositoryUrl: 'https://github.com/alexito8473/JForge')),
   ANIMATED_TEXT_EFFECTS(
       project: Project(
           name: "animated_text_effects",
@@ -21,6 +20,14 @@ enum ProjectRelease {
           imgIconLanguage: ["assets/svg/programLanguage/flutter.svg", "assets/svg/intellij.svg"],
           urlPage: 'https://pub.dev/packages/animated_text_effects',
           repositoryUrl: 'https://github.com/alexito8473/animated_text_effects')),
+  PROCESS_OPTIMIZER(
+      project: Project(
+          name: "ProcessOptimizer",
+          imgUrl: "assets/images/projects/processOptimizer/1.webp",
+          imgUrlComplete: "assets/images/projects/processOptimizer/1_full.webp",
+          imgCompleteIsVertical: false,
+          imgIconLanguage: ["assets/svg/programLanguage/c++.svg", "assets/svg/visual_studio.svg"],
+          repositoryUrl: 'https://github.com/alexito8473/project_portfolio')),
   TV_REMOTE(
       project: Project(
           name: "Android TV remote",
@@ -37,6 +44,26 @@ enum ProjectRelease {
           imgCompleteIsVertical: true,
           imgIconLanguage: ["assets/svg/programLanguage/flutter.svg", "assets/svg/intellij.svg"],
           repositoryUrl: 'https://github.com/alexito8473/anime')),
+  BEAUTIFUL_TIMELINE(
+      project: Project(
+          name: "beautiful_timeline",
+          imgUrl: "assets/images/projects/beautifulTimeline/1.webp",
+          imgUrlComplete: "assets/images/projects/beautifulTimeline/1_full.webp",
+          imgIconLanguage: ["assets/svg/programLanguage/flutter.svg", "assets/svg/intellij.svg"],
+          urlPage: 'https://pub.dev/packages/beautiful_timeline',
+          imgCompleteIsVertical: false,
+          repositoryUrl: 'https://github.com/alexito8473/beautiful_timeline')),
+  AC_LOGISTICSS(
+      project: Project(
+          name: "AcLogistics",
+          imgUrl: "assets/images/projects/acLogistics/1.webp",
+          imgUrlComplete: "assets/images/projects/acLogistics/1_full.webp",
+          imgCompleteIsVertical: false,
+          urlPage: "https://aclogisticss.web.app/",
+          imgIconLanguage: ["assets/svg/programLanguage/angular.svg",
+            "assets/svg/programLanguage/firebase.svg",
+            "assets/svg/intellij.svg"],
+          repositoryUrl: 'https://github.com/alexito8473/acLogistics')),
   TASTYDASH(
       project: Project(
           name: "TastyDash",
@@ -58,7 +85,7 @@ enum ProjectRelease {
       project: Project(
           name: "Ultra Restaurant",
           imgUrl: "assets/images/projects/ultraRestaurant/1.webp",
-          imgUrlComplete: "assets/images/projects/ultraRestaurant/1_full.webp",
+          imgUrlComplete: "assets/images/projects/ultraRestaurant/1_Full.webp",
           imgCompleteIsVertical: true,
           imgIconLanguage: ["assets/svg/programLanguage/kotlin.svg", "assets/svg/intellij.svg"],
           repositoryUrl: 'https://github.com/alexito8473/TrabajoAndroid')),
@@ -70,6 +97,14 @@ enum ProjectRelease {
           imgCompleteIsVertical: true,
           imgIconLanguage: ["assets/svg/programLanguage/flutter.svg", "assets/svg/intellij.svg"],
           repositoryUrl: 'https://github.com/alexito8473/pokeapi')),
+  GAMING_IA(
+      project: Project(
+          name: "Gaming ia",
+          imgUrl: "assets/images/projects/gamingIa/1.webp",
+          imgUrlComplete: "assets/images/projects/gamingIa/1_full.webp",
+          imgCompleteIsVertical: true,
+          imgIconLanguage: ["assets/svg/programLanguage/flutter.svg", "assets/svg/intellij.svg"],
+          repositoryUrl: 'https://github.com/alexito8473/gaming_ia')),
   GOMOKU(
       project: Project(
           name: "Gomoku",
@@ -172,6 +207,14 @@ enum ProjectRelease {
         return [Colors.deepPurpleAccent, Colors.orangeAccent];
       case ProjectRelease.ANIMATED_TEXT_EFFECTS:
         return [Colors.blueGrey, Colors.limeAccent];
+      case ProjectRelease.AC_LOGISTICSS:
+        return [Colors.yellow, Colors.deepPurpleAccent];
+      case ProjectRelease.J_FORGE:
+        return [Colors.red, Colors.yellowAccent];
+      case ProjectRelease.PROCESS_OPTIMIZER:
+        return [Colors.green, Colors.lightBlue];
+      case ProjectRelease.GAMING_IA:
+        return [Colors.indigo, Colors.black];
     }
   }
 
@@ -205,6 +248,14 @@ enum ProjectRelease {
         return locale.descriptionBeautifulTimeline;
       case ProjectRelease.ANIMATED_TEXT_EFFECTS:
         return locale.descriptionAnimatedTextEffect;
+      case ProjectRelease.AC_LOGISTICSS:
+        return locale.descriptionAcLogistic;
+      case ProjectRelease.J_FORGE:
+        return locale.descriptionJForge;
+      case ProjectRelease.PROCESS_OPTIMIZER:
+        return locale.descriptionProcessOptimizer;
+      case ProjectRelease.GAMING_IA:
+        return locale.descriptionGamingIa;
     }
   }
 }

@@ -56,7 +56,7 @@ class AnimatedListTechnology extends StatelessWidget {
                               end: Alignment.bottomRight,
                               transform: const GradientRotation(0.3),
                               stops: const [0.85, 0.85, 1, 1],
-                              colors: [background, know.technology.color.withOpacity(0.5), know.technology.color.withOpacity(0.5), background])),
+                              colors: [background, know.technology.color.withValues(alpha: 0.5), know.technology.color.withValues(alpha: 0.5), background])),
                       child: Column(children: [
                         SizedBox(
                             height: 40,
@@ -82,10 +82,11 @@ class AnimatedListTechnology extends StatelessWidget {
                             height: 60,
                             alignment: Alignment.bottomLeft,
                             child: SvgPicture.asset(know.technology.urlIcon,
-                                color: know.technology.changeColor
-                                    ? state.appTheme.isDarkMode()
-                                        ? Colors.white
-                                        : Colors.black
+                                colorFilter: know.technology.changeColor
+                                    ? ColorFilter.mode(
+                                        state.appTheme.isDarkMode() ? Colors.white : Colors.black,
+                                        BlendMode.srcIn,
+                                      )
                                     : null,
                                 width: 60))
                       ]))),
@@ -110,8 +111,8 @@ class AnimatedListTechnology extends StatelessWidget {
           alignment: WrapAlignment.center,
           children: List.generate(state.lengthListLate, (index) {
             return FadeInLeft(
-                duration: Duration(milliseconds: 800 + (index * 50)),
-                curve: Curves.linear,
+                duration: Duration(milliseconds: 300 + (index * 20)),
+                curve: Curves.easeOutCubic,
                 child: TechnologyWidget(knowledge: state.listFiltered[index], onTap: _onTap));
           }));
     });

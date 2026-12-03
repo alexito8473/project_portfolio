@@ -51,8 +51,8 @@ class WorkWidget extends StatelessWidget {
                       Expanded(child: WorksWidget(work: listWork[1]))
                     ]))
               ])),
-          Lottie.network(
-              "https://lottie.host/f6217d7d-3b90-47fb-b522-d31ee895ff63/1PBguv1ZIv.json",
+          Lottie.asset(
+              "assets/lottie/works.json",
               fit: BoxFit.contain,
               width: CalculateSize.isMobile(size) ? 250 : 350,
               height: CalculateSize.isMobile(size) ? 250 : 350,

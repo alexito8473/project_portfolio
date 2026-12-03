@@ -219,8 +219,32 @@ class AppLocalizationsEs extends AppLocalizations {
   String get descriptionBeautifulTimeline => 'Widget desarrollado con Flutter para crear líneas de tiempo totalmente personalizables y responsive. Incluye 20 temas visuales, 16 tipos de contenido, 14 estilos de conectores animados y diferentes efectos visuales. Permite adaptar la línea de tiempo a móvil, tablet y escritorio, tanto en orientación vertical como horizontal, sin dependencias externas.';
 
   @override
+  String get descriptionAcLogistic => 'Página web desarrollada con Angular para una empresa especializada en soluciones logísticas. El proyecto presenta sus servicios y soluciones de forma clara y estructurada, con una interfaz responsive adaptada a diferentes dispositivos y una navegación enfocada en facilitar el acceso a la información de la empresa.';
+
+  @override
+  String get descriptionJForge => 'JForge es un motor de videojuegos 3D desarrollado en Java que incluye un editor visual para crear escenas, gestionar objetos y componentes, editar transformaciones, configurar cámaras y materiales, importar modelos 3D en formato OBJ y crear scripts personalizados. Ofrece renderizado por software y OpenGL, una jerarquía de objetos, un inspector interactivo, una consola de depuración con estadísticas de rendimiento y herramientas para compilar y exportar proyectos como juegos independientes.';
+
+  @override
+  String get descriptionProcessOptimizer => 'ProcessOptimizer es una herramienta de monitorización y optimización del rendimiento del sistema que analiza el uso de CPU, memoria, GPU y procesos. Su objetivo es mejorar la eficiencia del equipo mediante un análisis inteligente de los recursos, la distribución de procesos e hilos y el aprovechamiento de la caché de la CPU, buscando un rendimiento más estable y eficiente.';
+
+  @override
+  String get descriptionGamingIa => 'GamingIA es una plataforma que permite crear, personalizar, guardar y disfrutar de videojuegos propios de forma sencilla, utilizando herramientas de inteligencia artificial para transformar ideas en experiencias interactivas. Su objetivo es fomentar la creatividad y ofrecer posibilidades de juego sin límites.';
+
+  @override
   String get eclipseExperience => 'Eclipse es el entorno de desarrollo integrado (IDE) con el que comencé mi trayectoria en programación. Me siento muy cómodo trabajando en este entorno, aprovechando sus herramientas y características avanzadas para desarrollar proyectos de Java de manera eficiente y productiva. Fue el primer IDE que utilicé, y continúa siendo una plataforma fundamental en mi flujo de trabajo.';
 
   @override
   String get visualEstudioExperience => 'Visual Studio es el entorno de desarrollo integrado (IDE) que utilizo específicamente para trabajar con .NET MAUI. Aunque no es mi herramienta principal, me siento cómodo utilizándolo para proyectos en esta plataforma, aprovechando sus potentes herramientas y características que facilitan el desarrollo eficiente de aplicaciones multiplataforma. Es una solución robusta para mis proyectos en .NET MAUI.';
+
+  @override
+  String get technology => 'tecnología';
+
+  @override
+  String get aboutProject => 'acerca del proyecto';
+
+  @override
+  String get present => 'Actualidad';
+
+  @override
+  String get links => 'Enlaces';
 }

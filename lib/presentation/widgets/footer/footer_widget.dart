@@ -5,15 +5,17 @@ class FooterWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Size size=MediaQuery.sizeOf(context);
+    final Size size = MediaQuery.sizeOf(context);
+    final ThemeData theme = Theme.of(context);
+    final bool isDarkMode = theme.brightness == Brightness.dark;
     return SliverToBoxAdapter(
         child: Container(
-            color: Colors.grey.shade700,
+            color: isDarkMode ? Colors.grey.shade900 : Colors.grey.shade200,
             margin: const EdgeInsets.only(top: 80),
             height: 80,
             width: size.width,
             alignment: Alignment.center,
-            child: const Text("©2026 Alejandro Aguilar",
-                style: TextStyle(fontSize: 25))));
+            child: Text("©${DateTime.now().year} Alejandro Aguilar",
+                style: TextStyle(fontSize: 25, color: theme.colorScheme.onSurface))));
   }
 }

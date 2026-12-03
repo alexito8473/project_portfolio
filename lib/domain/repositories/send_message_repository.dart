@@ -42,8 +42,8 @@ class SendMessageRepository {
         }));
   }
 
-  void sendEmailToPerson(Message message) async {
-    await http.post(uri,
+  Future<Response> sendEmailToPerson(Message message) async {
+    return await http.post(uri,
         headers: {'Content-Type': 'application/json'},
         body: json.encode({
           'service_id': serviceId,

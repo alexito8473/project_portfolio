@@ -515,6 +515,30 @@ abstract class AppLocalizations {
   /// **'Flutter widget for creating fully customizable and responsive timelines. It includes 20 visual themes, 16 content types, 14 animated connector styles, and multiple visual effects. It adapts to mobile, tablet, and desktop layouts and supports both vertical and horizontal timelines with zero external dependencies.'**
   String get descriptionBeautifulTimeline;
 
+  /// No description provided for @descriptionAcLogistic.
+  ///
+  /// In en, this message translates to:
+  /// **'Website developed with Angular for a company specialized in logistics solutions. The project presents its services and solutions through a clear and structured interface, with a responsive design adapted to different devices and navigation focused on providing easy access to company information.'**
+  String get descriptionAcLogistic;
+
+  /// No description provided for @descriptionJForge.
+  ///
+  /// In en, this message translates to:
+  /// **'JForge is a 3D game engine developed in Java that includes a visual editor for creating scenes, managing game objects and components, editing transforms, configuring cameras and materials, importing 3D models in OBJ format, and writing custom scripts. It supports software and OpenGL rendering, object hierarchy management, an interactive inspector, a debugging console with performance statistics, and tools for compiling and exporting projects as standalone games.'**
+  String get descriptionJForge;
+
+  /// No description provided for @descriptionProcessOptimizer.
+  ///
+  /// In en, this message translates to:
+  /// **'ProcessOptimizer is a system monitoring and performance optimization tool that analyzes CPU, memory, GPU, and process usage. Its goal is to improve system efficiency through intelligent resource analysis, process and thread scheduling, and CPU cache utilization, aiming for more stable and efficient performance.'**
+  String get descriptionProcessOptimizer;
+
+  /// No description provided for @descriptionGamingIa.
+  ///
+  /// In en, this message translates to:
+  /// **'GamingIA is a platform that allows users to create, customize, save, and enjoy their own video games easily, using artificial intelligence tools to transform ideas into interactive experiences. Its goal is to encourage creativity and offer unlimited gaming possibilities.'**
+  String get descriptionGamingIa;
+
   /// No description provided for @eclipseExperience.
   ///
   /// In en, this message translates to:
@@ -526,6 +550,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Visual Studio is the integrated development environment (IDE) that I use specifically for working with .NET MAUI. Although it is not my primary tool, I feel comfortable using it for projects on this platform, taking advantage of its powerful tools and features that facilitate efficient development of cross-platform applications. It is a robust solution for my .NET MAUI projects.'**
   String get visualEstudioExperience;
+
+  /// No description provided for @technology.
+  ///
+  /// In en, this message translates to:
+  /// **'technology'**
+  String get technology;
+
+  /// No description provided for @aboutProject.
+  ///
+  /// In en, this message translates to:
+  /// **'about this project'**
+  String get aboutProject;
+
+  /// No description provided for @present.
+  ///
+  /// In en, this message translates to:
+  /// **'Present'**
+  String get present;
+
+  /// No description provided for @links.
+  ///
+  /// In en, this message translates to:
+  /// **'Links'**
+  String get links;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

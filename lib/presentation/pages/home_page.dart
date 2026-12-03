@@ -3,11 +3,7 @@ import 'dart:js_interop';
 import 'package:animated_background/animated_background.dart';
 import 'package:animated_background/particles.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:proyect_porfolio/data/dataSource/certificate_data.dart';
-import 'package:proyect_porfolio/data/dataSource/project_data.dart';
-import 'package:proyect_porfolio/data/dataSource/tecnology_data.dart';
 import 'package:proyect_porfolio/data/dataSource/work_data.dart';
 import 'package:proyect_porfolio/domain/cubits/appBannerTop/app_banner_top_cubit.dart';
 import 'package:proyect_porfolio/presentation/utils/calculate_size.dart';
@@ -49,7 +45,6 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   late final List<GlobalKey> _listGlobalKey;
   late final List<Widget> _listWidgetHome;
 
-  bool _isComplete = false;
   final ValueNotifier<bool> _changeTop = ValueNotifier(false);
   final ValueNotifier<bool> _moveTop = ValueNotifier(false);
   final ValueNotifier<bool> _isActiveMove = ValueNotifier(false);
@@ -116,14 +111,14 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     _scrollController.removeListener(_handleScroll);
     _scrollController.dispose();
     _mousePosition.dispose();
+    _mousePositionSecond.dispose();
     _moveTop.dispose();
     _isActiveMove.dispose();
+    _changeTop.dispose();
     super.dispose();
   }
 
-  Future<void> _initializePage() async {
-    if (_isComplete) return;
-
+  void _initializePage() {
     _listGlobalKey = [GlobalKey(), GlobalKey(), GlobalKey(), GlobalKey(), GlobalKey(), GlobalKey()];
 
     _listWidgetHome = [
@@ -148,25 +143,6 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     }).toJS;
     web.window.addEventListener('resize', _resizeCallback);
     _scrollController.addListener(_handleScroll);
-    await Future.value([
-      ...List.generate(
-        Certificate.values.length,
-        (index) => precacheImage(
-          AssetImage(Certificate.values[index].urlImg),
-          context,
-        ),
-      ),
-      ...List.generate(
-        ProjectRelease.values.length,
-        (index) => precacheImage(
-          AssetImage(ProjectRelease.values[index].project.imgUrl),
-          context,
-        ),
-      ),
-      ...List.generate(Knowledge.values.length, (index) => rootBundle.loadString(Knowledge.values[index].technology.urlIcon)),
-    ]);
-
-    _isComplete = true;
   }
 
   void _handleScroll() {

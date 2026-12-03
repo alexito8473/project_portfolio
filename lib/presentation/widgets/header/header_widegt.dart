@@ -79,8 +79,9 @@ class HeaderWidget extends StatelessWidget {
                                 maxLines: 3,
                                 minFontSize: 2,
                                 maxFontSize: 28,
-                                style:
-                                    themeData.textTheme.titleMedium?.copyWith(fontSize: textFontSubTitle(size), color: textColorSubTitle(state))))),
+                                style: themeData.textTheme.titleMedium?.
+                                copyWith(fontSize: textFontSubTitle(size),
+                                color: textColorSubTitle(state))))),
                     Wrap(alignment: WrapAlignment.center, spacing: isMobile ? 0 : 30, crossAxisAlignment: WrapCrossAlignment.center, children: [
                       BlocSelector<AppThemeCubit, AppThemeState, bool>(
                         selector: (state) => state.appTheme.isDarkMode(),
@@ -181,7 +182,7 @@ class CustomAppBar extends StatelessWidget {
                                       alignment: Alignment.center,
                                       decoration: BoxDecoration(boxShadow: [
                                         BoxShadow(
-                                            color: state.isDarkMode() ? Colors.white.withOpacity(0.4) : Colors.black.withOpacity(0.8),
+                                            color: state.isDarkMode() ? Colors.white.withValues(alpha: 0.4) : Colors.black.withValues(alpha: 0.8),
                                             blurRadius: 10,
                                             spreadRadius: 1)
                                       ], color: state.isDarkMode() ? Colors.grey[900] : Colors.grey[100], borderRadius: BorderRadius.circular(40)),
@@ -192,7 +193,9 @@ class CustomAppBar extends StatelessWidget {
                                               ? 220
                                               : 260
                                           : _widthAppBar(size: size),
-                                      child: Row(mainAxisAlignment: changeTop ? MainAxisAlignment.spaceBetween : MainAxisAlignment.center, children: [
+                                      child: Row(mainAxisAlignment: changeTop ?
+                                      MainAxisAlignment.spaceBetween : MainAxisAlignment.center,
+                                          children: [
                                         if (learning != null) learning!,
                                         HeaderTop(initAnimation: changeTop, countWidget: _countWidgetInPage(size: size)),
                                         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -214,7 +217,7 @@ class CustomAppBar extends StatelessWidget {
                                                         (index) =>
                                                             DropdownMenuItem<int>(value: index, child: MenuItems.values[index].buildItem(context))),
                                                     onChanged: (value) => changeScroll!(value),
-                                                    barrierColor: Colors.black.withOpacity(0.4),
+                                                    barrierColor: Colors.black.withValues(alpha: 0.4),
                                                     dropdownStyleData: DropdownStyleData(
                                                         width: 180,
                                                         useSafeArea: true,

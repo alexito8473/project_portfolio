@@ -1,5 +1,4 @@
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -27,10 +26,14 @@ class ButtonIconSvg extends StatelessWidget {
       child: Tooltip(
           message: tooltip,
           child: !changeColor
-              ? SvgPicture.asset(iconUri, width: 33,color: null,)
+              ? SvgPicture.asset(iconUri, width: 33)
               : BlocSelector<AppThemeCubit, AppThemeState, bool>(
                   selector: (state) => state.appTheme.isDarkMode(),
-                  builder: (context, state) => SvgPicture.asset(iconUri, color: state ? Colors.white : Colors.black, width: 33),
+                  builder: (context, state) => SvgPicture.asset(
+                    iconUri,
+                    width: 33,
+                    colorFilter: ColorFilter.mode(state ? Colors.white : Colors.black, BlendMode.srcIn),
+                  ),
                 )),
     );
   }
@@ -65,10 +68,11 @@ class IconButtonNavigator extends StatelessWidget {
               await launch.launchUrl(uri);
             },
             icon: SvgPicture.asset(iconUri,
-                color: changeColor
-                    ? state.appTheme.isDarkMode()
-                        ? Colors.white
-                        : Colors.black
+                colorFilter: changeColor
+                    ? ColorFilter.mode(
+                        state.appTheme.isDarkMode() ? Colors.white : Colors.black,
+                        BlendMode.srcIn,
+                      )
                     : null,
                 width: isMobile(size) ? 35 : 50));
       },
@@ -91,7 +95,7 @@ class ButtonSelect extends StatelessWidget {
             style: ButtonStyle(
                 backgroundColor: WidgetStateProperty.resolveWith<Color>((Set<WidgetState> states) {
                   if (isSelect) {
-                    return Colors.blueAccent.withOpacity(0.8);
+                    return Colors.blueAccent.withValues(alpha: 0.8);
                   }
                   return state ? Colors.white70 : Colors.grey.shade100;
                 }),
@@ -113,7 +117,7 @@ class ButtonSelect extends StatelessWidget {
 class ButtonDownloadPdf extends StatelessWidget {
   const ButtonDownloadPdf({super.key});
   void downloadFile() =>
-      web.window.open(kDebugMode ? 'assets/assets/pdf/Curriculum_Alejandro_Aguilar_Alba.pdf' : '/Curriculum_Alejandro_Aguilar_Alba.pdf', '_blank');
+      web.window.open('assets/assets/pdf/Curriculum_Alejandro_Aguilar_Alba.pdf', '_blank');
 
   @override
   Widget build(BuildContext context) {
@@ -132,61 +136,64 @@ class ButtonDownloadPdf extends StatelessWidget {
   }
 }
 
-class ButtonSentEmail extends StatelessWidget {
+class ButtonSentEmail extends StatefulWidget {
   final bool isDesactivate;
-  final Function sendEmail;
+  final VoidCallback sendEmail;
 
-  ButtonSentEmail({super.key, required this.isDesactivate, required this.sendEmail});
+  const ButtonSentEmail({super.key, required this.isDesactivate, required this.sendEmail});
 
-  final ValueNotifier<bool> _changeBackground = ValueNotifier<bool>(false);
-  final ValueNotifier<double> _elevation = ValueNotifier<double>(2.0);
+  @override
+  State<ButtonSentEmail> createState() => _ButtonSentEmailState();
+}
+
+class _ButtonSentEmailState extends State<ButtonSentEmail> {
+  bool _hovered = false;
+
+  void _setHovered(bool value) {
+    if (widget.isDesactivate || _hovered == value) return;
+    setState(() => _hovered = value);
+  }
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations locale = AppLocalizations.of(context)!;
-    return InkWell(
-        mouseCursor: isDesactivate ? MouseCursor.defer : SystemMouseCursors.click,
-        onTap: () {
-          if (!isDesactivate) {
-            sendEmail();
-          }
-        },
-        child: MouseRegion(
-            onEnter: (event) {
-              if (!isDesactivate) {
-                _changeBackground.value = true;
-                _elevation.value = 5;
-              }
-            },
-            onExit: (event) {
-              if (!isDesactivate) {
-                _changeBackground.value = false;
-                _elevation.value = 2;
-              }
-            },
-            child: Material(
-                elevation: _elevation.value,
+    final bool isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    final Color background = widget.isDesactivate
+        ? (isDarkMode ? Colors.grey.withValues(alpha: 0.2) : Colors.grey)
+        : _hovered
+            ? Colors.lightBlueAccent
+            : Colors.blueAccent;
+
+    return MouseRegion(
+        cursor: widget.isDesactivate ? SystemMouseCursors.basic : SystemMouseCursors.click,
+        onEnter: (event) => _setHovered(true),
+        onExit: (event) => _setHovered(false),
+        child: Material(
+            color: Colors.transparent,
+            borderRadius: BorderRadius.circular(10),
+            child: InkWell(
                 borderRadius: BorderRadius.circular(10),
-                child: BlocSelector<AppThemeCubit, AppThemeState, bool>(
-                  selector: (state) => state.appTheme.isDarkMode(),
-                  builder: (context, state) {
-                    return AnimatedContainer(
-                        duration: const Duration(milliseconds: 300),
-                        width: 120,
-                        height: 40,
-                        decoration: BoxDecoration(
-                            color: isDesactivate
-                                ? state
-                                    ? Colors.grey.withOpacity(0.2)
-                                    : Colors.grey
-                                : _changeBackground.value
-                                    ? Colors.lightBlueAccent
-                                    : Colors.blueAccent,
-                            borderRadius: BorderRadius.circular(10)),
-                        alignment: Alignment.center,
-                        child: Text(locale.sendEmail));
-                  },
-                ))));
+                onTap: widget.isDesactivate ? null : widget.sendEmail,
+                child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    curve: Curves.easeOutCubic,
+                    width: 120,
+                    height: 40,
+                    decoration: BoxDecoration(
+                        color: background,
+                        borderRadius: BorderRadius.circular(10),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.blueAccent.withValues(alpha: _hovered ? 0.45 : 0.2),
+                            blurRadius: _hovered ? 12 : 4,
+                            offset: Offset(0, _hovered ? 6 : 2),
+                          )
+                        ]),
+                    alignment: Alignment.center,
+                    child: Text(
+                      locale.sendEmail,
+                      style: const TextStyle(color: Colors.white),
+                    )))));
   }
 }
 
@@ -216,11 +223,11 @@ class ButtonNavigationAction extends StatelessWidget {
         height: 45,
         child: ElevatedButton(
             style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blueGrey.shade700.withOpacity(0.7),
+                backgroundColor: Colors.blueGrey.shade700.withValues(alpha: 0.7),
                 shadowColor: Colors.blueGrey.shade700,
                 elevation: 5,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
             onPressed: callbackAction,
-            child: SvgPicture.asset(color: Colors.white, urlSvg, width: 35)));
+            child: SvgPicture.asset(urlSvg, width: 35, colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn))));
   }
 }

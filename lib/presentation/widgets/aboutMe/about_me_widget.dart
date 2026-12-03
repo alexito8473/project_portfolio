@@ -54,8 +54,8 @@ class AboutMeWidget extends StatelessWidget {
               Container(
                 width: isMobile ? size.width * 0.8 : size.width * 0.3,
                 constraints: const BoxConstraints(minWidth: 300, maxWidth: 500),
-                child: Lottie.network(
-                    "https://lottie.host/7f87153c-96c5-4953-82d5-2ab7e47ebaa3/2y0xxjjNwT.json",
+                child: Lottie.asset(
+                    "assets/lottie/about_me.json",
                     fit: BoxFit.contain,
                     addRepaintBoundary: true,
                     reverse: true,

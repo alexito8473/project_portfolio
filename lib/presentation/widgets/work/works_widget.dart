@@ -10,8 +10,12 @@ import '../../../l10n/app_localizations.dart';
 
 class WorksWidget extends StatelessWidget {
   final Work work;
+  static final Map<String, DateFormat> _dateFormats = {};
 
   const WorksWidget({super.key, required this.work});
+
+  DateFormat _monthYearFormat(String locale) =>
+      _dateFormats.putIfAbsent(locale, () => DateFormat("MMMM yyyy", locale));
 
   double titleFontSize({required Size size}) {
     if (CalculateSize.isMobile(size)) {
@@ -54,13 +58,13 @@ class WorksWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final Size size = MediaQuery.sizeOf(context);
     final AppLocalizations locale = AppLocalizations.of(context)!;
-    String stringLocal =
-    context
+    final String stringLocal = context
         .watch<AppLocaleCubit>()
         .state
         .locale
         .getLocal()
         .toString();
+    final DateFormat monthYear = _monthYearFormat(stringLocal);
     return Container(
         alignment: Alignment.center,
         child: Column(
@@ -70,7 +74,7 @@ class WorksWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AutoSizeText(
-                  "${DateFormat("MMMM yyyy", stringLocal).format(work.initDay)} - ${work.finishDay == null ? "Actualidad" : DateFormat("MMMM yyyy", stringLocal).format(work.finishDay!)}",
+                  "${monthYear.format(work.initDay)} - ${work.finishDay == null ? locale.present : monthYear.format(work.finishDay!)}",
                   maxLines: 1,
                   style: Theme
                       .of(context)
@@ -134,7 +138,7 @@ class NoWorkWidget extends StatelessWidget {
                         .appTheme
                         .isDarkMode()
                     ? ColorFilter.mode(
-                        Colors.black.withOpacity(0.7), BlendMode.darken)
+                        Colors.black.withValues(alpha: 0.7), BlendMode.darken)
                     : const ColorFilter.mode(Colors.black54, BlendMode.darken),
                 image: const AssetImage("assets/images/NoWork.webp"),
                 fit: BoxFit.cover,

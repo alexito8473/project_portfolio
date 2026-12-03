@@ -219,8 +219,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get descriptionBeautifulTimeline => 'Flutter widget for creating fully customizable and responsive timelines. It includes 20 visual themes, 16 content types, 14 animated connector styles, and multiple visual effects. It adapts to mobile, tablet, and desktop layouts and supports both vertical and horizontal timelines with zero external dependencies.';
 
   @override
+  String get descriptionAcLogistic => 'Website developed with Angular for a company specialized in logistics solutions. The project presents its services and solutions through a clear and structured interface, with a responsive design adapted to different devices and navigation focused on providing easy access to company information.';
+
+  @override
+  String get descriptionJForge => 'JForge is a 3D game engine developed in Java that includes a visual editor for creating scenes, managing game objects and components, editing transforms, configuring cameras and materials, importing 3D models in OBJ format, and writing custom scripts. It supports software and OpenGL rendering, object hierarchy management, an interactive inspector, a debugging console with performance statistics, and tools for compiling and exporting projects as standalone games.';
+
+  @override
+  String get descriptionProcessOptimizer => 'ProcessOptimizer is a system monitoring and performance optimization tool that analyzes CPU, memory, GPU, and process usage. Its goal is to improve system efficiency through intelligent resource analysis, process and thread scheduling, and CPU cache utilization, aiming for more stable and efficient performance.';
+
+  @override
+  String get descriptionGamingIa => 'GamingIA is a platform that allows users to create, customize, save, and enjoy their own video games easily, using artificial intelligence tools to transform ideas into interactive experiences. Its goal is to encourage creativity and offer unlimited gaming possibilities.';
+
+  @override
   String get eclipseExperience => 'Eclipse is the integrated development environment (IDE) that started my programming journey. I feel very comfortable working in this environment, taking advantage of its advanced tools and features to develop Java projects efficiently and productively. It was the first IDE I used, and it continues to be a fundamental platform in my workflow.';
 
   @override
   String get visualEstudioExperience => 'Visual Studio is the integrated development environment (IDE) that I use specifically for working with .NET MAUI. Although it is not my primary tool, I feel comfortable using it for projects on this platform, taking advantage of its powerful tools and features that facilitate efficient development of cross-platform applications. It is a robust solution for my .NET MAUI projects.';
+
+  @override
+  String get technology => 'technology';
+
+  @override
+  String get aboutProject => 'about this project';
+
+  @override
+  String get present => 'Present';
+
+  @override
+  String get links => 'Links';
 }

@@ -34,8 +34,11 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print("Repintado");
-    final isMobile = CalculateSize.isMobile(MediaQuery.sizeOf(context));
+    final Size size = MediaQuery.sizeOf(context);
+    final bool isMobile = CalculateSize.isMobile(size);
+    final bool reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final Listenable appBarListenable = Listenable.merge([mousePosition, moveTop, isActiveMove, changeTop]);
+
     final content = MouseRegion(
         onHover: (event) => onHover(event),
         child: Stack(children: [
@@ -44,35 +47,26 @@ class HomeScreen extends StatelessWidget {
                   controller: scrollController,
                   physics: const RangeMaintainingScrollPhysics(),
                   slivers: listWidgetHome)),
-          ValueListenableBuilder<Offset>(
-              valueListenable: mousePosition,
-              builder: (context, position, child) {
-                return ValueListenableBuilder<bool>(
-                    valueListenable: moveTop,
-                    builder: (context, isMoved, child) {
-                      return ValueListenableBuilder<bool>(
-                          valueListenable: isActiveMove,
-                          builder: (context, isActive, child) {
-                            return ValueListenableBuilder<bool>(
-                                valueListenable: changeTop,
-                                builder: (context, isChangeTop, child) {
-                                  return Positioned(
-                                      top: position.dy,
-                                      left: position.dx,
-                                      right: isMoved || isActive ? null : 0,
-                                      child: CustomAppBar(
-                                          changeScroll: (value) => scrollNavigation(value),
-                                          changeTop: isChangeTop,
-                                          reset: isActive ? reset : null,
-                                          onDoubleTap: onDoubleTap,
-                                          canNotTapButton: isMoved));
-                                });
-                          });
-                    });
+          ListenableBuilder(
+              listenable: appBarListenable,
+              builder: (context, child) {
+                final Offset position = mousePosition.value;
+                final bool isMoved = moveTop.value;
+                final bool isActive = isActiveMove.value;
+                return Positioned(
+                    top: position.dy,
+                    left: position.dx,
+                    right: isMoved || isActive ? null : 0,
+                    child: CustomAppBar(
+                        changeScroll: (value) => scrollNavigation(value),
+                        changeTop: changeTop.value,
+                        reset: isActive ? reset : null,
+                        onDoubleTap: onDoubleTap,
+                        canNotTapButton: isMoved));
               })
         ]));
 
-    return Material(child: isMobile
+    return Material(child: isMobile || reduceMotion
         ? content
         : AnimatedBackground(behaviour: RandomParticleBehaviour(paint: Paint(), options: particleOptions), vsync: vsync, child: content));
   }

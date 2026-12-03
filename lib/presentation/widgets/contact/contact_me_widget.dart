@@ -10,14 +10,29 @@ import '../../../domain/cubits/appTheme/app_theme_cubit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../customWidget/custom_button_widget.dart';
 
-class ContactToMeWidget extends StatelessWidget {
-  ContactToMeWidget({super.key});
+class ContactToMeWidget extends StatefulWidget {
+  const ContactToMeWidget({super.key});
 
+  @override
+  State<ContactToMeWidget> createState() => _ContactToMeWidgetState();
+}
+
+class _ContactToMeWidgetState extends State<ContactToMeWidget> {
   final TextEditingController _controllerName = TextEditingController();
   final TextEditingController _controllerEmail = TextEditingController();
   final TextEditingController _controllerMessage = TextEditingController();
   final TextEditingController _controllerSubject = TextEditingController();
   final ValueNotifier<bool> _isDesactivateButton = ValueNotifier<bool>(true);
+
+  @override
+  void dispose() {
+    _controllerName.dispose();
+    _controllerEmail.dispose();
+    _controllerMessage.dispose();
+    _controllerSubject.dispose();
+    _isDesactivateButton.dispose();
+    super.dispose();
+  }
 
   void checkIsDesactivateButton() {
     final isCurrentDesactivateButton = _controllerName.text.isEmpty ||
@@ -30,17 +45,20 @@ class ContactToMeWidget extends StatelessWidget {
     }
   }
 
+  void _clearForm() {
+    _controllerName.clear();
+    _controllerEmail.clear();
+    _controllerMessage.clear();
+    _controllerSubject.clear();
+    _isDesactivateButton.value = true;
+  }
+
   void _sendEmail(BuildContext context) {
     if (_isDesactivateButton.value) return;
     final name = _controllerName.text;
     final email = _controllerEmail.text;
     final message = _controllerMessage.text;
     final subject = _controllerSubject.text;
-    _controllerName.clear();
-    _controllerEmail.clear();
-    _controllerMessage.clear();
-    _controllerSubject.clear();
-    _isDesactivateButton.value = true;
     context.read<AppSendMessageBloc>().add(AppSendMessageEvent(message: Message(name: name, subject: subject, message: message, email: email)));
   }
 
@@ -49,7 +67,14 @@ class ContactToMeWidget extends StatelessWidget {
     final AppLocalizations locale = AppLocalizations.of(context)!;
     final Size size = MediaQuery.sizeOf(context);
     final bool isMobile = CalculateSize.isMobile(size);
-    return BlocBuilder<AppSendMessageBloc, AppSendMessageState>(builder: (context, state) {
+    return BlocListener<AppSendMessageBloc, AppSendMessageState>(
+      listenWhen: (previous, current) => current.sentFinished && !previous.sentFinished,
+      listener: (context, state) {
+        if (state.sentSuccessfully) {
+          _clearForm();
+        }
+      },
+      child: BlocBuilder<AppSendMessageBloc, AppSendMessageState>(builder: (context, state) {
       return SliverToBoxAdapter(
           child: BlocSelector<AppThemeCubit, AppThemeState, bool>(
         selector: (state) => state.appTheme.isDarkMode(),
@@ -60,8 +85,8 @@ class ContactToMeWidget extends StatelessWidget {
               width: isMobile ? size.width * .8 : size.width * .6,
               height: 520,
               decoration: BoxDecoration(
-                  boxShadow: [BoxShadow(color: isDarkMode ? Colors.white30 : Colors.blueAccent.withOpacity(0.4), blurRadius: 4, spreadRadius: 3)],
-                  color: isDarkMode ? Colors.black : Colors.white.withOpacity(0.9),
+                  boxShadow: [BoxShadow(color: isDarkMode ? Colors.white30 : Colors.blueAccent.withValues(alpha: 0.4), blurRadius: 4, spreadRadius: 3)],
+                  color: isDarkMode ? Colors.black : Colors.white.withValues(alpha: 0.9),
                   borderRadius: BorderRadius.circular(20)),
               child: Column(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
                 ContactToMeFormField(
@@ -75,6 +100,8 @@ class ContactToMeWidget extends StatelessWidget {
                     icon: const Icon(Icons.email),
                     title: locale.formEmail,
                     isBigMessage: false,
+                    keyboardType: TextInputType.emailAddress,
+                    autofillHints: const [AutofillHints.email],
                     checkIsDesactivateButton: checkIsDesactivateButton),
                 ContactToMeFormField(
                     myController: _controllerSubject,
@@ -110,7 +137,8 @@ class ContactToMeWidget extends StatelessWidget {
               ]));
         },
       ));
-    });
+      }),
+    );
   }
 }
 
@@ -120,6 +148,8 @@ class ContactToMeFormField extends StatelessWidget {
   final Icon icon;
   final String title;
   final bool isBigMessage;
+  final TextInputType? keyboardType;
+  final Iterable<String>? autofillHints;
 
   const ContactToMeFormField(
       {super.key,
@@ -127,14 +157,18 @@ class ContactToMeFormField extends StatelessWidget {
       required this.icon,
       required this.title,
       required this.isBigMessage,
+      this.keyboardType,
+      this.autofillHints,
       required this.checkIsDesactivateButton});
 
   @override
   Widget build(BuildContext context) {
-    bool isDarkMode = context.watch<AppThemeCubit>().state.appTheme.isDarkMode();
+    final bool isDarkMode = Theme.of(context).brightness == Brightness.dark;
     return TextFormField(
         onChanged: (value) => checkIsDesactivateButton(),
         controller: myController,
+        keyboardType: keyboardType,
+        autofillHints: autofillHints,
         maxLines: isBigMessage ? 5 : 1,
         decoration: InputDecoration(
             labelText: title,

@@ -101,7 +101,7 @@ class _BannerProState extends State<BannerPro> with SingleTickerProviderStateMix
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 700));
+    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 300));
     _animation = Tween<double>(begin: 0.7, end: 0.0).animate(CurvedAnimation(reverseCurve: Curves.linear, parent: _controller, curve: Curves.linear));
   }
 
@@ -119,17 +119,15 @@ class _BannerProState extends State<BannerPro> with SingleTickerProviderStateMix
           Row(
             children: [
               ButtonNavigationAction(
-                callbackAction: () =>_navigateToProjectPage(context,widget.projectRelease),
+                callbackAction: () => _navigateToProjectPage(context,widget.projectRelease),
                 urlSvg: "assets/svg/arrow_forward.svg",
               ),
-
+              const SizedBox(width: 5),
               if (widget.projectRelease.project.urlPage != null)
                 ButtonNavigation(uri: Uri.parse(widget.projectRelease.project.urlPage!), urlSvg: "assets/svg/web.svg"),
-              if (widget.projectRelease.project.urlPage != null) const SizedBox(width: 5),
+              if (widget.projectRelease.project.urlPage != null)
+                const SizedBox(width: 5),
               ButtonNavigation(uri: Uri.parse(widget.projectRelease.project.repositoryUrl), urlSvg: "assets/svg/github.svg"),
-
-
-
             ],
           )
         ],
@@ -155,7 +153,7 @@ class _BannerProState extends State<BannerPro> with SingleTickerProviderStateMix
       valueListenable: _isHover,
       builder: (context, value, child) {
         return AnimatedContainer(
-          duration: const Duration(milliseconds: 700),
+          duration: const Duration(milliseconds: 300),
           decoration: BoxDecoration(
               borderRadius: const BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
               gradient: LinearGradient(
@@ -172,7 +170,7 @@ class _BannerProState extends State<BannerPro> with SingleTickerProviderStateMix
                 return Image(
                   image: ResizeImage(AssetImage(widget.projectRelease.project.imgUrl), width: 400),
                   colorBlendMode: BlendMode.darken,
-                  color: Colors.black.withOpacity(_animation.value),
+                  color: Colors.black.withValues(alpha: _animation.value),
                   frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
                     if (frame == null) {
                       return const CircularProgressIndicator();
@@ -225,14 +223,14 @@ class _BannerProState extends State<BannerPro> with SingleTickerProviderStateMix
                   valueListenable: _isHover,
                   builder: (context, hoverValue, child) {
                     return AnimatedContainer(
-                      duration: const Duration(milliseconds: 700),
+                      duration: const Duration(milliseconds: 300),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(20),
                         color: state.appTheme.isDarkMode() ? Colors.black : Colors.grey.shade900,
                         boxShadow: [
                           state.appTheme.isDarkMode()
-                              ? BoxShadow(color: Colors.white.withOpacity(0.5), blurRadius: 15)
-                              : BoxShadow(color: Colors.blueAccent.withOpacity(0.7), blurRadius: 15)
+                              ? BoxShadow(color: Colors.white.withValues(alpha: 0.5), blurRadius: 15)
+                              : BoxShadow(color: Colors.blueAccent.withValues(alpha: 0.7), blurRadius: 15)
                         ],
                       ),
                       height: widget.height,

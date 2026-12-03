@@ -2,6 +2,7 @@ import 'package:animated_background/animated_background.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:go_router/go_router.dart';
 import 'package:proyect_porfolio/presentation/utils/calculate_size.dart';
 
 import '../../data/dataSource/project_data.dart';
@@ -24,43 +25,41 @@ class _ListProjectPageState extends State<ListProjectPage>
   Widget build(BuildContext context) {
     final Size size = MediaQuery.sizeOf(context);
     final bool isMobile = CalculateSize.isMobile(size);
+    final bool reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     return BlocBuilder<AppThemeCubit, AppThemeState>(builder: (context, state) {
+      final Widget grid = MasonryGridView.builder(
+          gridDelegate: const SliverSimpleGridDelegateWithMaxCrossAxisExtent(maxCrossAxisExtent: 500),
+          addRepaintBoundaries: true,
+          itemCount: ProjectRelease.values.length,
+          mainAxisSpacing: size.height * 0.01,
+          crossAxisSpacing: size.width * 0.01,
+          padding: EdgeInsets.only(left: size.width * 0.08, right: size.width * 0.08, top: size.height * 0.15),
+          itemBuilder: (context, index) {
+            return BannerPro(
+                projectRelease: ProjectRelease.values[index],
+                height: isMobile ? 700 : (index % 2 + 4) * 130);
+          });
+
       return Scaffold(
           body: Stack(children: [
         Positioned.fill(
-            child: AnimatedBackground(
-                behaviour: RandomParticleBehaviour(
-                    paint: Paint(),
-                    options: ParticleOptions(
-                        baseColor: Colors.green,
-                        opacityChangeRate: 0.25,
-                        minOpacity: state.appTheme.isDarkMode() ? 0.11 : 0.08,
-                        maxOpacity: state.appTheme.isDarkMode() ? 0.45 : 0.13,
-                        spawnMinSpeed: 20.0,
-                        spawnMaxSpeed: 30.0,
-                        spawnMinRadius: 7.0,
-                        spawnMaxRadius: 30.0,
-                        particleCount: isMobile ? 6
-                                : 10)),
-                vsync: this,
-                child: MasonryGridView.builder(
-                    gridDelegate:
-                        const SliverSimpleGridDelegateWithMaxCrossAxisExtent(
-                            maxCrossAxisExtent: 500),
-                    addRepaintBoundaries: true,
-                    itemCount: ProjectRelease.values.length,
-                    mainAxisSpacing: size.height * 0.01,
-                    crossAxisSpacing: size.width * 0.01,
-                    padding: EdgeInsets.only(
-                        left: size.width * 0.08,
-                        right: size.width * 0.08,
-                        top: size.height * 0.15),
-                    itemBuilder: (context, index) {
-                      return BannerPro(
-                          projectRelease: ProjectRelease.values[index],
-                          height: isMobile ? 700
-                              : (index % 2 + 4) * 130);
-                    }))),
+            child: isMobile || reduceMotion
+                ? grid
+                : AnimatedBackground(
+                    behaviour: RandomParticleBehaviour(
+                        paint: Paint(),
+                        options: ParticleOptions(
+                            baseColor: Colors.green,
+                            opacityChangeRate: 0.25,
+                            minOpacity: state.appTheme.isDarkMode() ? 0.11 : 0.08,
+                            maxOpacity: state.appTheme.isDarkMode() ? 0.45 : 0.13,
+                            spawnMinSpeed: 20.0,
+                            spawnMaxSpeed: 30.0,
+                            spawnMinRadius: 7.0,
+                            spawnMaxRadius: 30.0,
+                            particleCount: 10)),
+                    vsync: this,
+                    child: grid)),
         Positioned(
             top: 0,
             left: 0,
@@ -68,7 +67,7 @@ class _ListProjectPageState extends State<ListProjectPage>
             child: CustomAppBar(
                 learning: Row(children: [
                   IconButton(
-                      onPressed: () => Navigator.pop(context),
+                      onPressed: () => context.pop(),
                       icon: const Icon(Icons.arrow_back_ios_new_outlined))
                 ]),
                 changeScroll: null,
