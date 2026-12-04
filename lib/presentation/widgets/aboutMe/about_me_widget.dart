@@ -4,10 +4,10 @@ import 'package:lottie/lottie.dart';
 import 'package:proyect_porfolio/presentation/utils/calculate_size.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../common/on_screen_ticker.dart';
 
 class AboutMeWidget extends StatelessWidget {
   const AboutMeWidget({super.key});
-
 
   double witchBox({required Size size}) {
     if (CalculateSize.isMobile(size)) {
@@ -19,8 +19,7 @@ class AboutMeWidget extends StatelessWidget {
     return size.width * .4;
   }
 
-  Widget buildAbout({required Size size,
-      required BuildContext context}) {
+  Widget buildAbout({required Size size, required BuildContext context}) {
     final AppLocalizations locale = AppLocalizations.of(context)!;
     bool isMobile = CalculateSize.isMobile(size);
     return Container(
@@ -41,27 +40,28 @@ class AboutMeWidget extends StatelessWidget {
                         style: Theme.of(context)
                             .textTheme
                             .titleMedium
-                            ?.copyWith(
-                                fontSize: isMobile ? 16 : 18)),
+                            ?.copyWith(fontSize: isMobile ? 16 : 18)),
                     const SizedBox(height: 10),
                     AutoSizeText(locale.aboutMeDescription2,
                         style: Theme.of(context)
                             .textTheme
                             .titleMedium
-                            ?.copyWith(
-                                fontSize: isMobile ? 16 : 18)),
+                            ?.copyWith(fontSize: isMobile ? 16 : 18)),
                   ])),
               Container(
                 width: isMobile ? size.width * 0.8 : size.width * 0.3,
                 constraints: const BoxConstraints(minWidth: 300, maxWidth: 500),
-                child: Lottie.asset(
-                    "assets/lottie/about_me.json",
-                    fit: BoxFit.contain,
-                    addRepaintBoundary: true,
-                    reverse: true,
-                    animate: true,
-                    frameRate: const FrameRate(30),
-                    filterQuality: FilterQuality.none),
+                child: OnScreenTicker(
+                  child: Lottie.asset("assets/lottie/about_me.json",
+                      fit: BoxFit.contain,
+                      addRepaintBoundary: true,
+                      reverse: true,
+                      animate:
+                          !(MediaQuery.maybeOf(context)?.disableAnimations ??
+                              false),
+                      frameRate: const FrameRate(30),
+                      filterQuality: FilterQuality.none),
+                ),
               )
             ]));
   }
@@ -70,9 +70,7 @@ class AboutMeWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     Size size = MediaQuery.sizeOf(context);
     return CalculateSize.isMobile(size) || size.height < 600
-        ? SliverToBoxAdapter(
-            child: buildAbout(size: size, context: context))
-        : SliverFillRemaining(
-            child: buildAbout(size: size, context: context));
+        ? SliverToBoxAdapter(child: buildAbout(size: size, context: context))
+        : SliverFillRemaining(child: buildAbout(size: size, context: context));
   }
 }

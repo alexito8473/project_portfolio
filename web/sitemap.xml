@@ -8,74 +8,55 @@
     <!-- Página principal -->
     <url>
         <loc>https://alejandroaguilaralbadev.web.app/</loc>
-        <lastmod>2025-10-23</lastmod>
+        <lastmod>2026-12-04</lastmod>
         <changefreq>monthly</changefreq>
         <priority>1.0</priority>
     </url>
 
-    <!-- Página de proyectos -->
+    <!-- Listado de proyectos -->
     <url>
         <loc>https://alejandroaguilaralbadev.web.app/projects</loc>
-        <lastmod>2025-10-23</lastmod>
+        <lastmod>2026-12-04</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
-    <!-- Página sobre mí -->
-    <url>
-        <loc>https://alejandroaguilaralbadev.web.app/certificate/CERTIFICATE_INTRODUCTION_DATA_SCIENCE</loc>
-        <lastmod>2025-10-23</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
+    <!-- Certificados -->
+    <url><loc>https://alejandroaguilaralbadev.web.app/certificate/AWARD_ALGECIRAS</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/certificate/JAVA</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/certificate/ESTRUCTURE_BLOC</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/certificate/REACT_AI</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/certificate/SPRING_AI</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/certificate/TECHNOLOGY_5G_IA</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/certificate/SANTANDER</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/certificate/CERTIFICATE_IOT</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/certificate/CERTIFICATE_PROGRAMMING_C</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/certificate/CERTIFICATE_DART_MASTERING</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/certificate/CERTIFICATE_FLUTTER_ZERO_TO_FULL_PROJECT</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/certificate/CERTIFICATE_FLUTTER_REST_APP</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/certificate/CERTIFICATE_INTRODUCTION_DATA_SCIENCE</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/certificate/CERTIFICATE_CRUD_MONGODB</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/certificate/CERTIFICATE_OFFICIAL_PRACTICE_QUESTION</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/certificate/CERTIFICATE_INTRODUCTION_DYNAMODB</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/certificate/CERTIFICATE_AUGMENTED_REALITY</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 
-    <!-- Página de contacto -->
-    <url>
-        <loc>https://alejandroaguilaralbadev.web.app/certificate/AWARD_ALGECIRAS</loc>
-        <lastmod>2025-10-23</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://alejandroaguilaralbadev.web.app/certificate/AWARD_ALGECIRAS</loc>
-        <lastmod>2025-10-23</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://alejandroaguilaralbadev.web.app/certificate/CERTIFICATE_FLUTTER_REST_APP</loc>
-        <lastmod>2025-10-23</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://alejandroaguilaralbadev.web.app/certificate/CERTIFICATE_FLUTTER_ZERO_TO_FULL_PROJECT</loc>
-        <lastmod>2025-10-23</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://alejandroaguilaralbadev.web.app/certificate/JAVA</loc>
-        <lastmod>2025-10-23</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://alejandroaguilaralbadev.web.app/certificate/ESTRUCTURE_BLOC</loc>
-        <lastmod>2025-10-23</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://alejandroaguilaralbadev.web.app/certificate/REACT_AI</loc>
-        <lastmod>2025-10-23</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://alejandroaguilaralbadev.web.app/certificate/SPRING_AI</loc>
-        <lastmod>2025-10-23</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
+    <!-- Proyectos -->
+    <url><loc>https://alejandroaguilaralbadev.web.app/project/J_FORGE</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/project/ANIMATED_TEXT_EFFECTS</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/project/PROCESS_OPTIMIZER</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/project/TV_REMOTE</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/project/ANIME</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/project/BEAUTIFUL_TIMELINE</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/project/AC_LOGISTICSS</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/project/TASTYDASH</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/project/TIC_TAC_TOE</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/project/ULTRA_RESTAURANT</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/project/POKE_API</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/project/GAMING_IA</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/project/GOMOKU</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/project/OTELO</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/project/APP_TEACHER</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/project/APP_STUDENT</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/project/IMC_CALCULATOR</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://alejandroaguilaralbadev.web.app/project/PAINT_VANILLA</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

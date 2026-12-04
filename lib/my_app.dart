@@ -25,7 +25,10 @@ class MyApp extends StatelessWidget {
           BlocProvider(create: (context) => AppSendMessageBloc()),
           BlocProvider(create: (context) => ListTechnologyCubit()),
           BlocProvider(create: (context) => AppThemeCubit(prefs: prefs)),
-          BlocProvider(create: (context) => AppLocaleCubit(locale: AppLocale.selectAppLocale(ui.PlatformDispatcher.instance.locale)))
+          BlocProvider(
+              create: (context) => AppLocaleCubit(
+                  locale: AppLocale.selectAppLocale(
+                      ui.PlatformDispatcher.instance.locale)))
         ],
         child: BlocSelector<AppThemeCubit, AppThemeState, AppTheme>(
             selector: (state) => state.appTheme,
@@ -41,13 +44,59 @@ class MyApp extends StatelessWidget {
                         GlobalCupertinoLocalizations.delegate
                       ],
                       locale: locale.getLocal(),
-                      supportedLocales: const [Locale("en", ""), Locale("es", "")],
-                      title: 'Portafolio de Alejandro Aguilar Alba | Desarrollador Full Stack & Mobile',
+                      supportedLocales: const [
+                        Locale("en", ""),
+                        Locale("es", "")
+                      ],
+                      title:
+                          'Portafolio de Alejandro Aguilar Alba | Desarrollador Full Stack & Mobile',
                       theme: theme.getThemeData(),
                       routerConfig: router,
-                      builder: (context, child) => child!);
+                      builder: (context, child) =>
+                          _AppLifecycleTicker(child: child!));
                 },
               );
             }));
+  }
+}
+
+/// Pausa todas las animaciones cuando la pestaña o la app no es visible.
+class _AppLifecycleTicker extends StatefulWidget {
+  const _AppLifecycleTicker({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_AppLifecycleTicker> createState() => _AppLifecycleTickerState();
+}
+
+class _AppLifecycleTickerState extends State<_AppLifecycleTicker> {
+  late final AppLifecycleListener _listener;
+  bool _enabled = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _listener = AppLifecycleListener(
+      onStateChange: (AppLifecycleState state) {
+        final bool enabled = state != AppLifecycleState.paused &&
+            state != AppLifecycleState.hidden &&
+            state != AppLifecycleState.detached;
+        if (enabled != _enabled) {
+          setState(() => _enabled = enabled);
+        }
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _listener.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return TickerMode(enabled: _enabled, child: widget.child);
   }
 }

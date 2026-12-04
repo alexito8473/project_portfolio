@@ -3,15 +3,16 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:proyect_porfolio/data/models/message.dart';
 
-import '../../repositories/send_message_repository.dart' deferred as send;
+import '../../repositories/send_message_repository.dart';
 
 part 'app_send_message_event.dart';
 part 'app_send_message_state.dart';
+
 class AppSendMessageBloc
     extends Bloc<AppSendMessageEvent, AppSendMessageState> {
+  final SendMessageRepository _sendMessage = SendMessageRepository.init();
 
-  AppSendMessageBloc()
-      : super(AppSendMessageStateInit()) {
+  AppSendMessageBloc() : super(AppSendMessageStateInit()) {
     on<AppSendMessageEvent>((event, emit) async {
       if (state.sendMessage) return;
 
@@ -19,9 +20,7 @@ class AppSendMessageBloc
           sendMessage: true, sentSuccessfully: false, sentFinished: false));
 
       try {
-        await send.loadLibrary();
-        final sendMessage = send.SendMessageRepository.init();
-        final response = await sendMessage
+        final response = await _sendMessage
             .sendEmailToMe(event.message)
             .timeout(const Duration(seconds: 20));
 
@@ -29,12 +28,10 @@ class AppSendMessageBloc
 
         final bool success = response.statusCode == 200;
         emit(state.copyWitch(
-            sendMessage: false,
-            sentSuccessfully: success,
-            sentFinished: true));
+            sendMessage: false, sentSuccessfully: success, sentFinished: true));
 
         if (success) {
-          unawaited(sendMessage
+          unawaited(_sendMessage
               .sendEmailToPerson(event.message)
               .timeout(const Duration(seconds: 20))
               .then<void>((_) {}, onError: (Object _) {}));

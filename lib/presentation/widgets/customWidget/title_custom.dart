@@ -14,17 +14,14 @@ class TitleHome extends StatelessWidget {
       required this.subIcon,
       this.haveWidth = true});
 
-
   double? width(Size size) {
     if (!haveWidth) return 200;
-    return CalculateSize.isMobile(size)
-        ? size.width * 0.8
-        : size.width * 0.7;
+    return CalculateSize.isMobile(size) ? size.width * 0.8 : size.width * 0.7;
   }
 
   @override
   Widget build(BuildContext context) {
-    final Size size=MediaQuery.sizeOf(context);
+    final Size size = MediaQuery.sizeOf(context);
     return Container(
         margin: const EdgeInsets.only(bottom: 50),
         width: width(size),
@@ -36,9 +33,7 @@ class TitleHome extends StatelessWidget {
             Expanded(
                 child: AutoSizeText(title,
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        fontSize:CalculateSize.isMobile(size)
-                            ? 30
-                            : 30),
+                        fontSize: CalculateSize.isMobile(size) ? 24 : 30),
                     maxLines: 1))
           ],
         ));
@@ -62,8 +57,7 @@ class SliverTitleHome extends StatelessWidget {
     final Size size = MediaQuery.sizeOf(context);
     return SliverToBoxAdapter(
         child: Padding(
-            padding: EdgeInsets.symmetric(horizontal:
-            size.width * 0.15),
+            padding: EdgeInsets.symmetric(horizontal: size.width * 0.15),
             child: TitleHome(
                 title: menuItem.getTitle(locale),
                 subIcon: menuItem.getIcon(size: sizeIcon),

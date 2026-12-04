@@ -1,25 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'my_app.dart' deferred as my_app;
+import 'my_app.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy();
 
   try {
-    // Carga en paralelo la librería diferida, el entorno y las preferencias.
     // El splash HTML se mantiene visible hasta que Flutter pinta el primer frame.
-    final prefsFuture = SharedPreferences.getInstance();
-    final envFuture = dotenv.load(fileName: 'assets/.env');
-
-    await my_app.loadLibrary();
-    final prefs = await prefsFuture;
-    await envFuture;
-
-    runApp(my_app.MyApp(prefs: prefs));
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    runApp(MyApp(prefs: prefs));
   } catch (error, stackTrace) {
     debugPrint('Error inicializando la aplicación: $error\n$stackTrace');
     runApp(_BootstrapErrorApp(error: error));
@@ -35,6 +27,7 @@ class _BootstrapErrorApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      title: 'Alejandro Aguilar Alba',
       theme: ThemeData(
         brightness: Brightness.dark,
         scaffoldBackgroundColor: Colors.black,
@@ -44,7 +37,9 @@ class _BootstrapErrorApp extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(24),
             child: Text(
-              'No se pudo iniciar la aplicación.\n$error',
+              'No se pudo iniciar la aplicación.\n'
+              'The application could not be started.\n\n'
+              '$error',
               textAlign: TextAlign.center,
             ),
           ),

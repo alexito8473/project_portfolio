@@ -16,18 +16,19 @@ final GoRouter router = GoRouter(routes: <RouteBase>[
         GoRoute(
             path: 'projects',
             pageBuilder: (context, state) => CustomTransitionPage(
-                    key: state.pageKey,
-                    reverseTransitionDuration: const Duration(milliseconds: 400),
-                    maintainState: true,
-                    transitionDuration: const Duration(milliseconds: 400),
-                    child: const ListProjectPage(),
-                    transitionsBuilder: (context, animation, _, child) => FadeTransition(opacity: animation, child: child))),
+                key: state.pageKey,
+                reverseTransitionDuration: const Duration(milliseconds: 400),
+                maintainState: true,
+                transitionDuration: const Duration(milliseconds: 400),
+                child: const ListProjectPage(),
+                transitionsBuilder: (context, animation, _, child) =>
+                    FadeTransition(opacity: animation, child: child))),
         GoRoute(
             path: 'certificate/:cert',
             pageBuilder: (context, state) {
               final certName = state.pathParameters['cert']!;
               final cert = Certificate.values.firstWhere(
-                    (e) => e.name == certName,
+                (e) => e.name == certName,
                 orElse: () => Certificate.AWARD_ALGECIRAS, // valor por defecto
               );
               return CustomTransitionPage(
@@ -36,23 +37,24 @@ final GoRouter router = GoRouter(routes: <RouteBase>[
                   maintainState: true,
                   transitionDuration: const Duration(milliseconds: 400),
                   child: CertificatePage(certificate: cert),
-                  transitionsBuilder: (context, animation, _, child) => FadeTransition(opacity: animation, child: child));
+                  transitionsBuilder: (context, animation, _, child) =>
+                      FadeTransition(opacity: animation, child: child));
             }),
         GoRoute(
             path: 'project/:project',
             pageBuilder: (context, state) {
-              final certName = state.pathParameters['project']!;
+              final projectName = state.pathParameters['project']!;
               final project = ProjectRelease.values.firstWhere(
-                    (e) => e.name == certName,
-                orElse: () => ProjectRelease.ANIME
-              );
+                  (e) => e.name == projectName,
+                  orElse: () => ProjectRelease.ANIME);
               return CustomTransitionPage(
                   key: state.pageKey,
                   reverseTransitionDuration: const Duration(milliseconds: 400),
                   maintainState: true,
                   transitionDuration: const Duration(milliseconds: 400),
                   child: ProjectPage(project: project),
-                  transitionsBuilder: (context, animation, _, child) => FadeTransition(opacity: animation, child: child));
+                  transitionsBuilder: (context, animation, _, child) =>
+                      FadeTransition(opacity: animation, child: child));
             })
       ])
 ]);

@@ -2,10 +2,20 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:url_launcher/url_launcher.dart' deferred as launch;
+import 'package:url_launcher/url_launcher.dart';
 import 'package:web/web.dart' as web;
 import '../../../domain/cubits/appTheme/app_theme_cubit.dart';
 import '../../../l10n/app_localizations.dart';
+
+Future<void> _openExternal(Uri uri) async {
+  final bool launched = await launchUrl(
+    uri,
+    mode: LaunchMode.externalApplication,
+  );
+  if (!launched) {
+    debugPrint('No se pudo abrir $uri');
+  }
+}
 
 class ButtonIconSvg extends StatelessWidget {
   final Uri uri;
@@ -13,14 +23,18 @@ class ButtonIconSvg extends StatelessWidget {
   final String iconUri;
   final bool changeColor;
 
-  const ButtonIconSvg({super.key, required this.uri, required this.tooltip, required this.iconUri, this.changeColor = false});
+  const ButtonIconSvg(
+      {super.key,
+      required this.uri,
+      required this.tooltip,
+      required this.iconUri,
+      this.changeColor = false});
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () async {
-        await launch.loadLibrary();
-        await launch.launchUrl(uri);
+        await _openExternal(uri);
       },
       mouseCursor: SystemMouseCursors.click,
       child: Tooltip(
@@ -32,7 +46,8 @@ class ButtonIconSvg extends StatelessWidget {
                   builder: (context, state) => SvgPicture.asset(
                     iconUri,
                     width: 33,
-                    colorFilter: ColorFilter.mode(state ? Colors.white : Colors.black, BlendMode.srcIn),
+                    colorFilter: ColorFilter.mode(
+                        state ? Colors.white : Colors.black, BlendMode.srcIn),
                   ),
                 )),
     );
@@ -47,7 +62,12 @@ class IconButtonNavigator extends StatelessWidget {
   final bool changeColor;
 
   const IconButtonNavigator(
-      {super.key, required this.uri, required this.tooltip, required this.iconUri, this.changeColor = false, required this.color});
+      {super.key,
+      required this.uri,
+      required this.tooltip,
+      required this.iconUri,
+      this.changeColor = false,
+      required this.color});
 
   bool isMobile(Size size) {
     return size.width > 0 && size.width <= 600;
@@ -64,13 +84,14 @@ class IconButtonNavigator extends StatelessWidget {
             tooltip: tooltip,
             color: color,
             onPressed: () async {
-              await launch.loadLibrary();
-              await launch.launchUrl(uri);
+              await _openExternal(uri);
             },
             icon: SvgPicture.asset(iconUri,
                 colorFilter: changeColor
                     ? ColorFilter.mode(
-                        state.appTheme.isDarkMode() ? Colors.white : Colors.black,
+                        state.appTheme.isDarkMode()
+                            ? Colors.white
+                            : Colors.black,
                         BlendMode.srcIn,
                       )
                     : null,
@@ -84,7 +105,11 @@ class ButtonSelect extends StatelessWidget {
   final Function onPressed;
   final bool isSelect;
   final String title;
-  const ButtonSelect({super.key, required this.onPressed, required this.isSelect, required this.title});
+  const ButtonSelect(
+      {super.key,
+      required this.onPressed,
+      required this.isSelect,
+      required this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -93,22 +118,30 @@ class ButtonSelect extends StatelessWidget {
       builder: (context, state) {
         return ElevatedButton(
             style: ButtonStyle(
-                backgroundColor: WidgetStateProperty.resolveWith<Color>((Set<WidgetState> states) {
+                backgroundColor: WidgetStateProperty.resolveWith<Color>(
+                    (Set<WidgetState> states) {
                   if (isSelect) {
                     return Colors.blueAccent.withValues(alpha: 0.8);
                   }
                   return state ? Colors.white70 : Colors.grey.shade100;
                 }),
-                foregroundColor: WidgetStateProperty.resolveWith<Color>((Set states) {
+                foregroundColor:
+                    WidgetStateProperty.resolveWith<Color>((Set states) {
                   if (states.contains(WidgetState.selected)) {
                     return Colors.white;
                   }
                   return Colors.black87;
                 }),
-                overlayColor: WidgetStateProperty.resolveWith<Color>((states) => Colors.black12),
-                shape: WidgetStateProperty.all(RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)))),
+                overlayColor: WidgetStateProperty.resolveWith<Color>(
+                    (states) => Colors.black12),
+                shape: WidgetStateProperty.all(RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10)))),
             onPressed: () => onPressed(),
-            child: Container(alignment: Alignment.center, width: 90, height: 40, child: AutoSizeText(title, maxLines: 1)));
+            child: Container(
+                alignment: Alignment.center,
+                width: 90,
+                height: 40,
+                child: AutoSizeText(title, maxLines: 1)));
       },
     );
   }
@@ -116,13 +149,13 @@ class ButtonSelect extends StatelessWidget {
 
 class ButtonDownloadPdf extends StatelessWidget {
   const ButtonDownloadPdf({super.key});
-  void downloadFile() =>
-      web.window.open('assets/assets/pdf/Curriculum_Alejandro_Aguilar_Alba.pdf', '_blank');
+  void downloadFile() => web.window.open(
+      'assets/assets/pdf/Curriculum_Alejandro_Aguilar_Alba.pdf', '_blank');
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations locale = AppLocalizations.of(context)!;
-    final Size size=MediaQuery.sizeOf(context);
+    final Size size = MediaQuery.sizeOf(context);
     return ElevatedButton(
         onPressed: () => downloadFile(),
         style: ElevatedButton.styleFrom(
@@ -130,9 +163,12 @@ class ButtonDownloadPdf extends StatelessWidget {
             backgroundColor: Colors.blue,
             shadowColor: Colors.blueAccent,
             elevation: 5,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.0)),
-            padding: EdgeInsets.symmetric(horizontal: size.width*0.01, vertical:  size.height*0.01)),
-        child: AutoSizeText(locale.downloadCV, maxLines: 1, style: Theme.of(context).textTheme.labelLarge));
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20.0)),
+            padding: EdgeInsets.symmetric(
+                horizontal: size.width * 0.01, vertical: size.height * 0.01)),
+        child: AutoSizeText(locale.downloadCV,
+            maxLines: 1, style: Theme.of(context).textTheme.labelLarge));
   }
 }
 
@@ -140,7 +176,8 @@ class ButtonSentEmail extends StatefulWidget {
   final bool isDesactivate;
   final VoidCallback sendEmail;
 
-  const ButtonSentEmail({super.key, required this.isDesactivate, required this.sendEmail});
+  const ButtonSentEmail(
+      {super.key, required this.isDesactivate, required this.sendEmail});
 
   @override
   State<ButtonSentEmail> createState() => _ButtonSentEmailState();
@@ -165,7 +202,9 @@ class _ButtonSentEmailState extends State<ButtonSentEmail> {
             : Colors.blueAccent;
 
     return MouseRegion(
-        cursor: widget.isDesactivate ? SystemMouseCursors.basic : SystemMouseCursors.click,
+        cursor: widget.isDesactivate
+            ? SystemMouseCursors.basic
+            : SystemMouseCursors.click,
         onEnter: (event) => _setHovered(true),
         onExit: (event) => _setHovered(false),
         child: Material(
@@ -184,7 +223,8 @@ class _ButtonSentEmailState extends State<ButtonSentEmail> {
                         borderRadius: BorderRadius.circular(10),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.blueAccent.withValues(alpha: _hovered ? 0.45 : 0.2),
+                            color: Colors.blueAccent
+                                .withValues(alpha: _hovered ? 0.45 : 0.2),
                             blurRadius: _hovered ? 12 : 4,
                             offset: Offset(0, _hovered ? 6 : 2),
                           )
@@ -205,17 +245,18 @@ class ButtonNavigation extends StatelessWidget {
   Widget build(BuildContext context) {
     return ButtonNavigationAction(
       callbackAction: () async {
-        await launch.loadLibrary();
-        await launch.launchUrl(uri);
+        await _openExternal(uri);
       },
       urlSvg: urlSvg,
     );
   }
 }
+
 class ButtonNavigationAction extends StatelessWidget {
   final VoidCallback callbackAction;
   final String urlSvg;
-  const ButtonNavigationAction({super.key, required this.callbackAction, required this.urlSvg});
+  const ButtonNavigationAction(
+      {super.key, required this.callbackAction, required this.urlSvg});
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -223,11 +264,16 @@ class ButtonNavigationAction extends StatelessWidget {
         height: 45,
         child: ElevatedButton(
             style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blueGrey.shade700.withValues(alpha: 0.7),
+                backgroundColor:
+                    Colors.blueGrey.shade700.withValues(alpha: 0.7),
                 shadowColor: Colors.blueGrey.shade700,
                 elevation: 5,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10))),
             onPressed: callbackAction,
-            child: SvgPicture.asset(urlSvg, width: 35, colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn))));
+            child: SvgPicture.asset(urlSvg,
+                width: 35,
+                colorFilter:
+                    const ColorFilter.mode(Colors.white, BlendMode.srcIn))));
   }
 }

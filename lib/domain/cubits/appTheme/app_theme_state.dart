@@ -58,19 +58,10 @@ class AppThemeState {
 
   const AppThemeState({required this.appTheme});
 
-  factory AppThemeState.init({ SharedPreferences? prefs}) {
-    AppTheme appTheme;
-    if(prefs==null){
-      appTheme = AppTheme.DARK;
-    }else{
-      switch (prefs.getBool('isLightMode')) {
-        case true:
-          appTheme = AppTheme.LIGHT;
-        case false || null:
-          appTheme = AppTheme.DARK;
-      }
-    }
-
+  factory AppThemeState.init({SharedPreferences? prefs}) {
+    final bool? isLightMode = prefs?.getBool('isLightMode');
+    final AppTheme appTheme =
+        isLightMode == true ? AppTheme.LIGHT : AppTheme.DARK;
     return AppThemeState(appTheme: appTheme);
   }
   Color isDarkModeColor() =>

@@ -33,7 +33,9 @@ class ProjectScreen extends StatelessWidget {
       fullscreenDialog: true,
       anchorPoint: Offset.zero,
       builder: (context) => Dialog(
-          child: ZoomableImage(imageUrl: project.project.imgUrlComplete, onHoverChanged: mouseOverImage)),
+          child: ZoomableImage(
+              imageUrl: project.project.imgUrlComplete,
+              onHoverChanged: mouseOverImage)),
     );
   }
 
@@ -50,13 +52,15 @@ class ProjectScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(24),
             boxShadow: [
               BoxShadow(
-                color: isDarkMode ? Colors.white.withValues(alpha: .25) : Colors.black.withValues(alpha: .8),
+                color: isDarkMode
+                    ? Colors.white.withValues(alpha: .25)
+                    : Colors.black.withValues(alpha: .8),
                 blurRadius: 30,
               ),
             ],
           ),
           clipBehavior: Clip.antiAlias,
-          child:InkWell(
+          child: InkWell(
             autofocus: false,
             overlayColor: WidgetStatePropertyAll(Colors.transparent),
             onTap: () {
@@ -65,15 +69,17 @@ class ProjectScreen extends StatelessWidget {
             child: Image.asset(
               project.project.imgUrlComplete,
               fit: BoxFit.contain,
-              filterQuality: FilterQuality.high,
-            ) ,
-          ) ,
+              cacheWidth: (size.width * 0.8).round().clamp(400, 1800),
+              filterQuality: FilterQuality.medium,
+            ),
+          ),
         );
       },
     );
   }
 
-  Widget _buildSectionTitle({required IconData icon, required String title}) => Row(
+  Widget _buildSectionTitle({required IconData icon, required String title}) =>
+      Row(
         children: [
           Container(
             width: 34,
@@ -90,18 +96,27 @@ class ProjectScreen extends StatelessWidget {
       selector: (state) => state.appTheme.isDarkMode(),
       builder: (context, isDarkMode) {
         return Container(
-            padding: EdgeInsets.symmetric(horizontal: size.width * 0.02, vertical: size.height * 0.01),
+            padding: EdgeInsets.symmetric(
+                horizontal: size.width * 0.02, vertical: size.height * 0.01),
             decoration: BoxDecoration(
-              color: isDarkMode ? Colors.orange.withAlpha(50) : Colors.orange.withAlpha(80),
+              color: isDarkMode
+                  ? Colors.orange.withAlpha(50)
+                  : Colors.orange.withAlpha(80),
               borderRadius: BorderRadius.all(Radius.circular(20)),
-              border: Border.all(color: isDarkMode ? Colors.orange.withAlpha(30) : Colors.orange.withAlpha(140), width: 2),
+              border: Border.all(
+                  color: isDarkMode
+                      ? Colors.orange.withAlpha(30)
+                      : Colors.orange.withAlpha(140),
+                  width: 2),
             ),
             child: child);
       },
     );
   }
 
-  Widget _buildInfoCard({required AppLocalizations locale, required Size size}) => Container(
+  Widget _buildInfoCard(
+          {required AppLocalizations locale, required Size size}) =>
+      Container(
         width: double.infinity,
         padding: const EdgeInsets.all(28),
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(24)),
@@ -114,8 +129,11 @@ class ProjectScreen extends StatelessWidget {
                 child: Column(
                   spacing: 10,
                   children: [
-                    _buildSectionTitle(icon: Icons.info_outline_rounded, title: locale.aboutProject.toUpperCase()),
-                    Text(project.getDescription(locale), style: TextStyle(fontSize: 16, height: 1.7)),
+                    _buildSectionTitle(
+                        icon: Icons.info_outline_rounded,
+                        title: locale.aboutProject.toUpperCase()),
+                    Text(project.getDescription(locale),
+                        style: TextStyle(fontSize: 16, height: 1.7)),
                   ],
                 )),
             _card(
@@ -124,7 +142,9 @@ class ProjectScreen extends StatelessWidget {
                   spacing: 10,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildSectionTitle(icon: Icons.code_rounded, title: locale.technology.toUpperCase()),
+                    _buildSectionTitle(
+                        icon: Icons.code_rounded,
+                        title: locale.technology.toUpperCase()),
                     Wrap(
                         spacing: 10,
                         runSpacing: 10,
@@ -135,7 +155,8 @@ class ProjectScreen extends StatelessWidget {
                                 width: 52,
                                 height: 52,
                                 padding: const EdgeInsets.all(11),
-                                decoration: BoxDecoration(borderRadius: BorderRadius.circular(14)),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(14)),
                                 child: SvgPicture.asset(icon)))
                             .toList())
                   ],
@@ -146,13 +167,20 @@ class ProjectScreen extends StatelessWidget {
                   spacing: 10,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildSectionTitle(icon: Icons.link_rounded, title: locale.links.toUpperCase()),
+                    _buildSectionTitle(
+                        icon: Icons.link_rounded,
+                        title: locale.links.toUpperCase()),
                     Wrap(
                       spacing: 10,
                       runSpacing: 10,
                       children: [
-                        if (project.project.urlPage != null) ButtonNavigation(uri: Uri.parse(project.project.urlPage!), urlSvg: "assets/svg/web.svg"),
-                        ButtonNavigation(uri: Uri.parse(project.project.repositoryUrl), urlSvg: "assets/svg/github.svg"),
+                        if (project.project.urlPage != null)
+                          ButtonNavigation(
+                              uri: Uri.parse(project.project.urlPage!),
+                              urlSvg: "assets/svg/web.svg"),
+                        ButtonNavigation(
+                            uri: Uri.parse(project.project.repositoryUrl),
+                            urlSvg: "assets/svg/github.svg"),
                       ],
                     ),
                     SizedBox(height: 1)
@@ -162,14 +190,20 @@ class ProjectScreen extends StatelessWidget {
         ),
       );
 
-  Widget _contentImageLong({required bool isMobile, required Size size, required AppLocalizations locale}) {
+  Widget _contentImageLong(
+      {required bool isMobile,
+      required Size size,
+      required AppLocalizations locale}) {
     if (isMobile) {
       return Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1150),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [_buildImageCard(size: size), _buildInfoCard(locale: locale, size: size)],
+            children: [
+              _buildImageCard(size: size),
+              _buildInfoCard(locale: locale, size: size)
+            ],
           ),
         ),
       );
@@ -184,7 +218,8 @@ class ProjectScreen extends StatelessWidget {
             spacing: size.width * 0.01,
             children: [
               Expanded(flex: 3, child: _buildImageCard(size: size)),
-              Expanded(flex: 4, child: _buildInfoCard(locale: locale, size: size)),
+              Expanded(
+                  flex: 4, child: _buildInfoCard(locale: locale, size: size)),
             ],
           ),
         ],
@@ -193,26 +228,34 @@ class ProjectScreen extends StatelessWidget {
   }
 
   Widget _appBar() {
-    return BlocSelector<AppThemeCubit, AppThemeState, bool>(
-        selector: (state) => state.appTheme.isDarkMode(),
-        builder: (context, state) => SliverAppBar(
-              surfaceTintColor: Colors.transparent,
-              elevation: 2,
-              leading: Padding(
-                padding: const EdgeInsets.only(left: 16),
-                child: IconButton(onPressed: goBack, icon: Icon(Icons.arrow_back_rounded)),
-              ),
-              title: Text(project.project.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-            ));
+    return SliverAppBar(
+      surfaceTintColor: Colors.transparent,
+      elevation: 2,
+      leading: Padding(
+        padding: const EdgeInsets.only(left: 16),
+        child:
+            IconButton(onPressed: goBack, icon: Icon(Icons.arrow_back_rounded)),
+      ),
+      title: Text(project.project.name,
+          maxLines: 1, overflow: TextOverflow.ellipsis),
+    );
   }
 
-  Widget _content({required bool isMobile, required Size size, required AppLocalizations locale}) {
+  Widget _content(
+      {required bool isMobile,
+      required Size size,
+      required AppLocalizations locale}) {
     return SliverToBoxAdapter(
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: size.width * 0.005, vertical: size.height * 0.05),
+        padding: EdgeInsets.symmetric(
+            horizontal: size.width * 0.005, vertical: size.height * 0.05),
         child: project.project.imgCompleteIsVertical
             ? _contentImageLong(size: size, locale: locale, isMobile: isMobile)
-            : Center(child: Column(children: [_buildImageCard(size: size), _buildInfoCard(locale: locale, size: size)])),
+            : Center(
+                child: Column(children: [
+                _buildImageCard(size: size),
+                _buildInfoCard(locale: locale, size: size)
+              ])),
       ),
     );
   }
@@ -222,7 +265,8 @@ class ProjectScreen extends StatelessWidget {
     final Size size = MediaQuery.sizeOf(context);
     final AppLocalizations locale = AppLocalizations.of(context)!;
     final bool isMobile = CalculateSize.isMobile(size);
-    final bool reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final bool reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     final content = SafeArea(
         child: ValueListenableBuilder<bool>(
       valueListenable: mouseInImage,
@@ -241,9 +285,10 @@ class ProjectScreen extends StatelessWidget {
       child: isMobile || reduceMotion
           ? content
           : AnimatedBackground(
-              behaviour: RandomParticleBehaviour(paint: Paint(), options: particleOptions),
+              behaviour: RandomParticleBehaviour(
+                  paint: Paint(), options: particleOptions),
               vsync: vsync,
-              child: content,
+              child: RepaintBoundary(child: content),
             ),
     );
   }
@@ -264,7 +309,8 @@ class ZoomableImage extends StatefulWidget {
 }
 
 class _ZoomableImageState extends State<ZoomableImage> {
-  final TransformationController _transformationController = TransformationController();
+  final TransformationController _transformationController =
+      TransformationController();
 
   static const double _minScale = 1.0;
   static const double _maxScale = 10;
@@ -276,7 +322,8 @@ class _ZoomableImageState extends State<ZoomableImage> {
   }
 
   void _zoomWithMouseWheel(PointerScrollEvent event) {
-    final double currentScale = _transformationController.value.getMaxScaleOnAxis();
+    final double currentScale =
+        _transformationController.value.getMaxScaleOnAxis();
 
     final double zoomFactor = event.scrollDelta.dy < 0 ? 1.15 : 1 / 1.15;
 

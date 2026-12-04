@@ -1,8 +1,8 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:go_router/go_router.dart';
-import 'package:masonry_grid/masonry_grid.dart';
 import 'package:proyect_porfolio/domain/cubits/appTheme/app_theme_cubit.dart';
 import 'package:proyect_porfolio/presentation/utils/calculate_size.dart';
 import 'package:proyect_porfolio/presentation/widgets/customWidget/title_custom.dart';
@@ -20,21 +20,31 @@ class TopBannerListProjectWidget extends StatelessWidget {
     return SliverToBoxAdapter(
         child: Container(
             padding: EdgeInsets.symmetric(horizontal: size.width * .15),
-            child: Wrap(crossAxisAlignment: WrapCrossAlignment.start, alignment: WrapAlignment.spaceBetween, children: [
-              TitleHome(title: MenuItems.PROJECT.getTitle(locale), subIcon: MenuItems.PROJECT.getIcon(size: 40), haveWidth: false),
-              Padding(
-                  padding: EdgeInsets.only(bottom: size.height * 0.05),
-                  child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                          foregroundColor: Colors.white,
-                          backgroundColor: Colors.green,
-                          shadowColor: Colors.greenAccent,
-                          elevation: 5,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.0)),
-                          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15)),
-                      onPressed: () => context.go("/projects"),
-                      child: AutoSizeText(locale.see_project, style: Theme.of(context).textTheme.labelLarge, maxLines: 1)))
-            ])));
+            child: Wrap(
+                crossAxisAlignment: WrapCrossAlignment.start,
+                alignment: WrapAlignment.spaceBetween,
+                children: [
+                  TitleHome(
+                      title: MenuItems.PROJECT.getTitle(locale),
+                      subIcon: MenuItems.PROJECT.getIcon(size: 40),
+                      haveWidth: false),
+                  Padding(
+                      padding: EdgeInsets.only(bottom: size.height * 0.05),
+                      child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              backgroundColor: Colors.green,
+                              shadowColor: Colors.greenAccent,
+                              elevation: 5,
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(20.0)),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 15, vertical: 15)),
+                          onPressed: () => context.go("/projects"),
+                          child: AutoSizeText(locale.see_project,
+                              style: Theme.of(context).textTheme.labelLarge,
+                              maxLines: 1)))
+                ])));
   }
 }
 
@@ -63,22 +73,32 @@ class MasonrySliver extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Size size = MediaQuery.sizeOf(context);
-    int countColum = countColumns(size: size);
+    final int countColumn = countColumns(size: size);
     return SliverToBoxAdapter(
-        child: Container(
-            constraints: BoxConstraints(minHeight: size.height * 1),
-            padding: EdgeInsets.symmetric(horizontal: size.width * .1),
-            alignment: Alignment.center,
-            child: MasonryGrid(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                column: countColum,
-                mainAxisSpacing: 20,
-                crossAxisSpacing: 20,
-                children: List.generate(
-                    countColum > 3 ? countColum : 3,
-                    (index) => Padding(
-                        padding: index < countColum ? EdgeInsets.only(top: index == 0 ? 0 : (index % 2 + 0.5) * 70) : EdgeInsets.zero,
-                        child: BannerPro(projectRelease: ProjectRelease.values[index]))))));
+      child: Container(
+        constraints: BoxConstraints(minHeight: size.height),
+        padding: EdgeInsets.symmetric(horizontal: size.width * .1),
+        alignment: Alignment.center,
+        child: MasonryGridView.count(
+          crossAxisCount: countColumn,
+          mainAxisSpacing: 20,
+          crossAxisSpacing: 20,
+          padding: EdgeInsets.zero,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: countColumn > 3 ? countColumn : 3,
+          itemBuilder: (context, index) {
+            return Padding(
+              padding: index < countColumn
+                  ? EdgeInsets.only(
+                      top: index == 0 ? 0 : (index % 2 + 0.5) * 70)
+                  : EdgeInsets.zero,
+              child: BannerPro(projectRelease: ProjectRelease.values[index]),
+            );
+          },
+        ),
+      ),
+    );
   }
 }
 
@@ -92,7 +112,8 @@ class BannerPro extends StatefulWidget {
   State<BannerPro> createState() => _BannerProState();
 }
 
-class _BannerProState extends State<BannerPro> with SingleTickerProviderStateMixin {
+class _BannerProState extends State<BannerPro>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
 
@@ -101,8 +122,12 @@ class _BannerProState extends State<BannerPro> with SingleTickerProviderStateMix
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 300));
-    _animation = Tween<double>(begin: 0.7, end: 0.0).animate(CurvedAnimation(reverseCurve: Curves.linear, parent: _controller, curve: Curves.linear));
+    _controller = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 300));
+    _animation = Tween<double>(begin: 0.7, end: 0.0).animate(CurvedAnimation(
+        reverseCurve: Curves.linear,
+        parent: _controller,
+        curve: Curves.linear));
   }
 
   Widget bannerTitle() {
@@ -114,20 +139,28 @@ class _BannerProState extends State<BannerPro> with SingleTickerProviderStateMix
           AutoSizeText(
             maxLines: 1,
             widget.projectRelease.project.name,
-            style: const TextStyle(fontSize: 25, color: Colors.blueAccent, fontWeight: FontWeight.bold),
+            style: const TextStyle(
+                fontSize: 25,
+                color: Colors.blueAccent,
+                fontWeight: FontWeight.bold),
           ),
           Row(
             children: [
               ButtonNavigationAction(
-                callbackAction: () => _navigateToProjectPage(context,widget.projectRelease),
+                callbackAction: () =>
+                    _navigateToProjectPage(context, widget.projectRelease),
                 urlSvg: "assets/svg/arrow_forward.svg",
               ),
               const SizedBox(width: 5),
               if (widget.projectRelease.project.urlPage != null)
-                ButtonNavigation(uri: Uri.parse(widget.projectRelease.project.urlPage!), urlSvg: "assets/svg/web.svg"),
+                ButtonNavigation(
+                    uri: Uri.parse(widget.projectRelease.project.urlPage!),
+                    urlSvg: "assets/svg/web.svg"),
               if (widget.projectRelease.project.urlPage != null)
                 const SizedBox(width: 5),
-              ButtonNavigation(uri: Uri.parse(widget.projectRelease.project.repositoryUrl), urlSvg: "assets/svg/github.svg"),
+              ButtonNavigation(
+                  uri: Uri.parse(widget.projectRelease.project.repositoryUrl),
+                  urlSvg: "assets/svg/github.svg"),
             ],
           )
         ],
@@ -142,7 +175,10 @@ class _BannerProState extends State<BannerPro> with SingleTickerProviderStateMix
         padding: const EdgeInsets.all(10),
         child: AutoSizeText(
           widget.projectRelease.getDescription(locale),
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: Colors.white),
+          style: Theme.of(context)
+              .textTheme
+              .bodyLarge
+              ?.copyWith(color: Colors.white),
         ),
       ),
     );
@@ -155,29 +191,33 @@ class _BannerProState extends State<BannerPro> with SingleTickerProviderStateMix
         return AnimatedContainer(
           duration: const Duration(milliseconds: 300),
           decoration: BoxDecoration(
-              borderRadius: const BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
+              borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(20), topRight: Radius.circular(20)),
               gradient: LinearGradient(
                   begin: value ? Alignment.topRight : Alignment.topLeft,
                   end: value ? Alignment.centerLeft : Alignment.centerRight,
                   colors: widget.projectRelease.listBackgroundNoActive())),
           alignment: Alignment.bottomRight,
           height: 250,
-          child:  ClipRRect(
+          child: ClipRRect(
             borderRadius: const BorderRadius.only(topLeft: Radius.circular(40)),
             child: AnimatedBuilder(
               animation: _animation,
               builder: (context, child) {
                 return Image(
-                  image: ResizeImage(AssetImage(widget.projectRelease.project.imgUrl), width: 400),
+                  image: ResizeImage(
+                      AssetImage(widget.projectRelease.project.imgUrl),
+                      width: 400),
                   colorBlendMode: BlendMode.darken,
                   color: Colors.black.withValues(alpha: _animation.value),
-                  frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
+                  frameBuilder:
+                      (context, child, frame, wasSynchronouslyLoaded) {
                     if (frame == null) {
                       return const CircularProgressIndicator();
                     }
                     return child;
                   },
-                  filterQuality: FilterQuality.high,
+                  filterQuality: FilterQuality.medium,
                   height: 200,
                   fit: BoxFit.cover,
                   alignment: Alignment.topLeft,
@@ -190,7 +230,9 @@ class _BannerProState extends State<BannerPro> with SingleTickerProviderStateMix
       },
     );
   }
-  void _navigateToProjectPage(BuildContext context, ProjectRelease project) => context.push('/project/${project.name}');
+
+  void _navigateToProjectPage(BuildContext context, ProjectRelease project) =>
+      context.push('/project/${project.name}');
 
   @override
   void dispose() {
@@ -226,11 +268,18 @@ class _BannerProState extends State<BannerPro> with SingleTickerProviderStateMix
                       duration: const Duration(milliseconds: 300),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(20),
-                        color: state.appTheme.isDarkMode() ? Colors.black : Colors.grey.shade900,
+                        color: state.appTheme.isDarkMode()
+                            ? Colors.black
+                            : Colors.grey.shade900,
                         boxShadow: [
                           state.appTheme.isDarkMode()
-                              ? BoxShadow(color: Colors.white.withValues(alpha: 0.5), blurRadius: 15)
-                              : BoxShadow(color: Colors.blueAccent.withValues(alpha: 0.7), blurRadius: 15)
+                              ? BoxShadow(
+                                  color: Colors.white.withValues(alpha: 0.5),
+                                  blurRadius: 15)
+                              : BoxShadow(
+                                  color:
+                                      Colors.blueAccent.withValues(alpha: 0.7),
+                                  blurRadius: 15)
                         ],
                       ),
                       height: widget.height,

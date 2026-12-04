@@ -1,18 +1,17 @@
-import 'dart:js_interop';
-
 import 'package:animated_background/animated_background.dart';
 import 'package:animated_background/particles.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:proyect_porfolio/data/dataSource/work_data.dart';
 import 'package:proyect_porfolio/domain/cubits/appBannerTop/app_banner_top_cubit.dart';
 import 'package:proyect_porfolio/presentation/utils/calculate_size.dart';
-import 'package:web/web.dart' as web;
 
 import '../../data/dataSource/menu_items.dart';
 import '../screens/home_screens.dart';
 import '../widgets/aboutMe/about_me_widget.dart';
 import '../widgets/certificate/type_carrousel_certificate_widget.dart';
+import '../widgets/common/page_ticker.dart';
 import '../widgets/contact/contact_me_widget.dart';
 import '../widgets/customWidget/title_custom.dart';
 import '../widgets/footer/footer_widget.dart';
@@ -28,7 +27,8 @@ class HomePage extends StatefulWidget {
   State<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
+class _HomePageState extends State<HomePage>
+    with TickerProviderStateMixin, WidgetsBindingObserver {
   final ParticleOptions particleOptions = const ParticleOptions(
     baseColor: Colors.blue,
     opacityChangeRate: 0.30,
@@ -49,22 +49,26 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   final ValueNotifier<bool> _moveTop = ValueNotifier(false);
   final ValueNotifier<bool> _isActiveMove = ValueNotifier(false);
   final ValueNotifier<Offset> _mousePosition = ValueNotifier(Offset.zero);
-  late final JSFunction _resizeCallback;
   final ValueNotifier<Offset?> _mousePositionSecond = ValueNotifier(null);
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _initializePage();
   }
 
-  void _callUpdateNavigation() => context.read<AppBannerTopCubit>().updateNavigationEvent(size: MediaQuery.sizeOf(context), headerKey: _headerKey);
+  void _callUpdateNavigation() =>
+      context.read<AppBannerTopCubit>().updateNavigationEvent(
+          size: MediaQuery.sizeOf(context), headerKey: _headerKey);
 
   void _scrollListener() {
-    if (_changeTop.value == context.read<AppBannerTopCubit>().state.isActiveBannerTop) {
+    if (_changeTop.value ==
+        context.read<AppBannerTopCubit>().state.isActiveBannerTop) {
       return;
     }
-    _changeTop.value = context.read<AppBannerTopCubit>().state.isActiveBannerTop;
+    _changeTop.value =
+        context.read<AppBannerTopCubit>().state.isActiveBannerTop;
   }
 
   void _reset() {
@@ -76,17 +80,20 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
 
   void _onResize() {
     if (!_isActiveMove.value) return;
-    if (CalculateSize.isMobile(MediaQuery.sizeOf(context))) {
+    final Size size = MediaQuery.sizeOf(context);
+    if (CalculateSize.isMobile(size)) {
       _reset();
     } else {
       _mousePosition.value = Offset(
-          _mousePosition.value.dx.clamp(0, web.window.innerWidth - 300), // Ancho del widget
-          _mousePosition.value.dy.clamp(0, web.window.innerHeight - 100));
+          _mousePosition.value.dx
+              .clamp(0, size.width - 300), // Ancho del widget
+          _mousePosition.value.dy.clamp(0, size.height - 100));
     }
   }
 
   void _scrollToItem(GlobalKey key) =>
-      Scrollable.ensureVisible(key.currentContext!, duration: const Duration(milliseconds: 500), curve: Curves.linear);
+      Scrollable.ensureVisible(key.currentContext!,
+          duration: const Duration(milliseconds: 500), curve: Curves.linear);
 
   void _onDoubleTap() {
     if (CalculateSize.isMobile(MediaQuery.sizeOf(context))) return;
@@ -98,16 +105,27 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     _moveTop.value = !_moveTop.value;
   }
 
-  void _onHover(dynamic event) {
+  void _onHover(PointerHoverEvent event) {
     if (CalculateSize.isMobile(MediaQuery.sizeOf(context))) return;
-    _mousePositionSecond.value = Offset(event.position.dx - 100, event.position.dy - 50);
+    _mousePositionSecond.value =
+        Offset(event.position.dx - 100, event.position.dy - 50);
     if (!_moveTop.value) return;
-    _mousePosition.value = Offset(event.position.dx - 100, event.position.dy - 50);
+    _mousePosition.value =
+        Offset(event.position.dx - 100, event.position.dy - 50);
+  }
+
+  @override
+  void didChangeMetrics() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _callUpdateNavigation();
+      _onResize();
+    });
   }
 
   @override
   void dispose() {
-    web.window.removeEventListener('resize', _resizeCallback);
+    WidgetsBinding.instance.removeObserver(this);
     _scrollController.removeListener(_handleScroll);
     _scrollController.dispose();
     _mousePosition.dispose();
@@ -119,10 +137,23 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   }
 
   void _initializePage() {
-    _listGlobalKey = [GlobalKey(), GlobalKey(), GlobalKey(), GlobalKey(), GlobalKey(), GlobalKey()];
+    _listGlobalKey = [
+      GlobalKey(),
+      GlobalKey(),
+      GlobalKey(),
+      GlobalKey(),
+      GlobalKey(),
+      GlobalKey()
+    ];
 
     _listWidgetHome = [
-      HeaderWidget(assetImageUser: const AssetImage("assets/images/personal.webp"), activationKey: _headerKey),
+      HeaderWidget(
+          assetImageUser: ResizeImage(
+            const AssetImage("assets/images/personal.webp"),
+            width: 700,
+            allowUpscaling: false,
+          ),
+          activationKey: _headerKey),
       SliverTitleHome(key: _listGlobalKey[0], menuItem: MenuItems.EXPERIENCE),
       WorkWidget(listWork: WorkData.generateWorks()),
       SliverTitleHome(key: _listGlobalKey[1], menuItem: MenuItems.CERTIFICATE),
@@ -137,11 +168,6 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
       ContactToMeWidget(),
       FooterWidget()
     ];
-    _resizeCallback = (() {
-      _callUpdateNavigation();
-      _onResize();
-    }).toJS;
-    web.window.addEventListener('resize', _resizeCallback);
     _scrollController.addListener(_handleScroll);
   }
 
@@ -152,23 +178,25 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    return HomeScreen(
-      scrollController: _scrollController,
-      listWidgetHome: _listWidgetHome,
-      scrollNavigation: (value) {
-        if (value != null) {
-          _scrollToItem(_listGlobalKey[value]);
-        }
-      },
-      vsync: this,
-      changeTop: _changeTop,
-      moveTop: _moveTop,
-      isActiveMove: _isActiveMove,
-      mousePosition: _mousePosition,
-      reset: () => _reset(),
-      onDoubleTap: () => _onDoubleTap(),
-      onHover: (event) => _onHover(event),
-      particleOptions: particleOptions,
+    return PageTicker(
+      child: HomeScreen(
+        scrollController: _scrollController,
+        listWidgetHome: _listWidgetHome,
+        scrollNavigation: (value) {
+          if (value != null) {
+            _scrollToItem(_listGlobalKey[value]);
+          }
+        },
+        vsync: this,
+        changeTop: _changeTop,
+        moveTop: _moveTop,
+        isActiveMove: _isActiveMove,
+        mousePosition: _mousePosition,
+        reset: () => _reset(),
+        onDoubleTap: () => _onDoubleTap(),
+        onHover: _onHover,
+        particleOptions: particleOptions,
+      ),
     );
   }
 }

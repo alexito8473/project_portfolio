@@ -1,60 +1,74 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <base href="/">
   <link rel="preload" href="assets/assets/fonts/Raleway-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/assets/fonts/Raleway-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
   <meta name="google-site-verification" content="Dwd6R7LqVJTTLcEHYyuwYyxPaU9ggRykNAhugZ7NT5Q" />
-  <base href="/">
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark light">
 
-  <!-- 🔹 SEO -->
+  <!-- SEO -->
   <title>Portafolio de Alejandro Aguilar Alba | Desarrollador Full Stack & Mobile</title>
   <meta name="description"
         content="Soy Alejandro Aguilar Alba, programador full stack y mobile con experiencia en Flutter, React y desarrollo de software. Explora mis proyectos en este portafolio web.">
   <meta name="keywords"
         content="Alejandro Aguilar Alba, desarrollador web, desarrollador móvil, Flutter, programador full stack, Firebase, Dart, frontend, backend, GitHub, LinkedIn, portafolio de programación">
   <link rel="canonical" href="https://alejandroaguilaralbadev.web.app">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Alejandro Aguilar Alba">
+  <meta name="application-name" content="Alejandro Aguilar Alba">
 
-  <!-- 🔹 Open Graph (Para Facebook, LinkedIn, etc.) -->
+  <!-- Open Graph -->
   <meta property="og:title" content="Portafolio de Alejandro Aguilar Alba">
   <meta property="og:description"
         content="Explora mi portafolio como programador full stack y mobile con experiencia en Flutter, React y tecnologías modernas.">
-  <meta property="og:image" content="https://avatars.githubusercontent.com/u/88374537?s=400&v=4">
+  <meta property="og:image" content="https://alejandroaguilaralbadev.web.app/images/og-portfolio.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alejandro Aguilar Alba, desarrollador Full Stack y Mobile">
   <meta property="og:url" content="https://alejandroaguilaralbadev.web.app">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alejandro Aguilar Alba">
+  <meta property="og:locale" content="es_ES">
 
-  <!-- 🔹 Twitter Card -->
+  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Portafolio de Alejandro Aguilar Alba">
   <meta name="twitter:description"
         content="Descubre mis proyectos y habilidades como programador full stack y mobile.">
-  <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/88374537?s=400&v=4">
+  <meta name="twitter:image" content="https://alejandroaguilaralbadev.web.app/images/og-portfolio.png">
+  <meta name="twitter:image:alt" content="Alejandro Aguilar Alba, desarrollador Full Stack y Mobile">
 
-  <!-- 🔹 PWA & Mobile -->
+  <!-- PWA & Mobile -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Alejandro Aguilar Alba">
+  <meta name="apple-mobile-web-app-title" content="Alejandro Aguilar">
   <link rel="manifest" href="manifest.json">
 
-  <!-- 🔹 Íconos -->
-  <link rel="icon" type="image/png" sizes="192x192" href="https://avatars.githubusercontent.com/u/88374537?s=400&v=4">
-  <link rel="apple-touch-icon" sizes="192x192" href="https://avatars.githubusercontent.com/u/88374537?s=400&v=4">
+  <!-- Iconos -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 
-  <!-- 🔹 Preloads (Mejor carga) -->
+  <!-- Preloads -->
   <link rel="preload" as="script" href="flutter_bootstrap.js">
 
-  <!-- 🔹 Datos estructurados JSON-LD (Google) -->
+  <!-- Datos estructurados JSON-LD (Google) -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Alejandro Aguilar Alba",
       "url": "https://alejandroaguilaralbadev.web.app",
+      "image": "https://alejandroaguilaralbadev.web.app/images/og-portfolio.png",
       "sameAs": [
         "https://www.linkedin.com/in/alejandro-aguilar-83b0b6220/",
         "https://github.com/alexito8473"
@@ -67,6 +81,17 @@
       }
     }
   </script>
+
+  <noscript>
+    <style>
+      #splash-container { display: none; }
+      body { overflow: auto; align-items: flex-start; }
+      .noscript-content { max-width: 720px; margin: 0 auto; padding: 48px 24px; text-align: left; }
+      .noscript-content h1 { color: #ffffff; font-size: 28px; }
+      .noscript-content p { color: #b0bec5; line-height: 1.7; }
+      .noscript-content a { color: #4caf50; }
+    </style>
+  </noscript>
 
   <style>
     @font-face {
@@ -83,7 +108,7 @@
       font-style: normal;
       font-display: swap;
     }
-    body { background-color: #000000; margin: 0; padding: 0; overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; color: #ffffff; font-family: 'Raleway', sans-serif; }
+    body { background-color: #000000; margin: 0; padding: 0; overflow: hidden; display: flex; justify-content: center; align-items: center; min-height: 100vh; color: #ffffff; font-family: 'Raleway', sans-serif; }
     #splash-container { text-align: center; transition: opacity 0.4s ease-out; display: flex; flex-direction: column; align-items: center; }
     .title { font-size: 24px; font-weight: 600; letter-spacing: 1.1px; margin-bottom: 8px; }
     .subtitle { font-size: 13px; color: #607D8B; margin: 2px 0; font-weight: 400; }
@@ -91,6 +116,7 @@
     .progress-bar { width: 100%; height: 100%; background-color: #607D8B; position: absolute; animation: loading 1.5s infinite ease-in-out; transform-origin: 0% 50%; }
     @keyframes loading { 0% { transform: translateX(-100%) scaleX(0.1); } 50% { transform: translateX(0) scaleX(0.4); } 100% { transform: translateX(100%) scaleX(0.1); } }
     .fade-out { opacity: 0; pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { .progress-bar { animation: none; } }
   </style>
 
   <script src="flutter_bootstrap.js" async></script>
@@ -105,6 +131,18 @@
     <div class="progress-bar"></div>
   </div>
 </div>
+
+<noscript>
+  <main class="noscript-content">
+    <h1>Alejandro Aguilar Alba</h1>
+    <p>Desarrollador Full Stack &amp; Mobile especializado en Flutter, Dart, Firebase y React.</p>
+    <p>Este portafolio necesita JavaScript para mostrar la experiencia interactiva. Puedes contactarme o ver mi trabajo en:</p>
+    <p>
+      <a href="https://github.com/alexito8473">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/alejandro-aguilar-83b0b6220/">LinkedIn</a>
+    </p>
+  </main>
+</noscript>
 
 <script>
   // Esta función la llama automáticamente flutter_bootstrap.js cuando está listo

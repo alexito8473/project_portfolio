@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:proyect_porfolio/data/dataSource/project_data.dart';
 import 'package:proyect_porfolio/presentation/screens/project_screen.dart';
+import 'package:proyect_porfolio/presentation/widgets/common/page_ticker.dart';
 
 class ProjectPage extends StatefulWidget {
   final ProjectRelease project;
@@ -16,7 +17,8 @@ class ProjectPage extends StatefulWidget {
   State<ProjectPage> createState() => _ProjectPageState();
 }
 
-class _ProjectPageState extends State<ProjectPage> with TickerProviderStateMixin {
+class _ProjectPageState extends State<ProjectPage>
+    with TickerProviderStateMixin {
   final ValueNotifier<bool> _mouseOverImage = ValueNotifier(false);
 
   final ParticleOptions particleOptions = const ParticleOptions(
@@ -41,13 +43,19 @@ class _ProjectPageState extends State<ProjectPage> with TickerProviderStateMixin
 
   @override
   Widget build(BuildContext context) {
-    return ProjectScreen(
-      project: widget.project,
-      particleOptions: particleOptions,
-      goBack: () => context.pop(),
-      vsync: this,
-      mouseInImage: _mouseOverImage,
-      mouseOverImage: _setMouseOverImage,
+    return PageTicker(
+      child: Title(
+        title: '${widget.project.project.name} | Alejandro Aguilar Alba',
+        color: Colors.black,
+        child: ProjectScreen(
+          project: widget.project,
+          particleOptions: particleOptions,
+          goBack: () => context.canPop() ? context.pop() : context.go('/'),
+          vsync: this,
+          mouseInImage: _mouseOverImage,
+          mouseOverImage: _setMouseOverImage,
+        ),
+      ),
     );
   }
 }
